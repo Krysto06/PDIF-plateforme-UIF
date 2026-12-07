@@ -42,6 +42,15 @@ Le connecteur prend le rapport statistique du trimestre le plus récent publié 
 présentation du fichier, la mise à jour s'arrête avec un message (« feuille absente », « aucune valeur lue ») :
 ouvrir le fichier, repérer le changement, adapter `backend/app/connectors/brh.py`.
 
+### Mettre à jour la carte des points de service
+
+- **Banques** : automatique à chaque `maj BRH`. Si le message signale une succursale « à rattacher », ajouter une
+  ligne `succursale;code-commune;` dans `backend/app/data/succursales_communes.csv` (codes dans `communes.csv`),
+  puis relancer `maj BRH`.
+- **Caisses populaires** : quand la DIGCP publie une nouvelle liste, mettre à jour
+  `backend/app/data/points_caisses.csv` (une ligne par comptoir), puis `python -m app.cli charger-caisses`.
+- La liste des rattachements à vérifier est en bas de la page Carte : à envoyer à la DIGCP et à la Supervision.
+
 ### Traiter une demande d'accès (agents des autres directions)
 
 1. L'agent clique sur « Demander un accès » sous le formulaire de connexion et indique son nom, son email `@brh.ht`

@@ -32,6 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     f = sous.add_parser("importer-ihsi", help="Importer un fichier de population de l'IHSI")
     f.add_argument("fichier")
     sous.add_parser("chargements", help="Lister les derniers chargements")
+    sous.add_parser("charger-caisses", help="Charger la carte des caisses populaires (app/data/points_caisses.csv)")
     d = sous.add_parser("exporter-demo", help="Figer les données publiques pour le mode démonstration de l'interface")
     d.add_argument("dossier", nargs="?", default="../frontend/public/demo")
     args = p.parse_args(argv)
@@ -46,6 +47,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {nom:18} {ajoutes:3} ajouté(s) {modifies:3} mis à jour")
             for chemin in ecrire_tous(session):
                 print(f"  modèle écrit : {chemin.name}")
+            from sqlalchemy import select as _select
+
+            from app.models import PointService
+            from app.services.carte import charger_caisses
+
+            if session.scalar(_select(PointService.id).where(PointService.type == "caisse").limit(1)) is None:
+                print(f"  carte : {charger_caisses(session, auteur='cli')} comptoirs de caisses populaires chargés")
         elif args.commande == "creer-utilisateur":
             from app.services.comptes import creer_compte
 
@@ -59,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"Erreur : {exc}")
                 return 1
             print(f"Compte {args.identifiant} créé ({args.role}).")
+        elif args.commande == "charger-caisses":
+            from app.services.carte import charger_caisses
+
+            print(f"Carte : {charger_caisses(session, auteur='cli')} comptoirs de caisses populaires chargés.")
         elif args.commande == "maj":
             from app.services.mises_a_jour import mettre_a_jour
 

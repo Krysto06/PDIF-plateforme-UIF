@@ -328,6 +328,37 @@ class SaisieDonnee(Base):
     chargement_id: Mapped[int | None] = mapped_column(ForeignKey("chargement.id"))
 
 
+class Commune(Base):
+    """Communes d'Haïti (140), avec un point de repère (longitude, latitude) pour la carte."""
+
+    __tablename__ = "commune"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(String(60), unique=True)  # ex. HT-OU-delmas
+    nom: Mapped[str] = mapped_column(String(120))
+    nom_source: Mapped[str] = mapped_column(String(120))  # nom dans les contours geoBoundaries
+    departement_code: Mapped[str] = mapped_column(String(10))
+    lon: Mapped[float] = mapped_column(Float)
+    lat: Mapped[float] = mapped_column(Float)
+
+
+class PointService(Base):
+    """Point de service financier placé sur la carte : comptoir de caisse populaire ou présence d'une banque
+    dans une succursale. Chaque type est remplacé en bloc à chaque mise à jour de sa source (journal tracé)."""
+
+    __tablename__ = "point_service"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    type: Mapped[str] = mapped_column(String(20))  # caisse | banque
+    institution: Mapped[str] = mapped_column(String(120))
+    lieu: Mapped[str] = mapped_column(String(250))
+    commune_id: Mapped[int | None] = mapped_column(ForeignKey("commune.id"))
+    departement_code: Mapped[str | None] = mapped_column(String(10))
+    a_verifier: Mapped[bool] = mapped_column(Boolean, default=False)
+    source: Mapped[str] = mapped_column(String(250))
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=maintenant)
+
+    commune: Mapped[Commune | None] = relationship()
+
+
 class Journal(Base):
     __tablename__ = "journal"
     id: Mapped[int] = mapped_column(primary_key=True)

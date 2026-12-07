@@ -48,9 +48,16 @@ def executer(session: Session, chargement_id: int, client: httpx.Client | None =
         session.commit()
         log.error("Mise à jour %s en erreur : %s", code, exc)
         return chargement
-    return traiter_envoi(session, source_code=code, df_brut=brut, modele=connecteur.modele,
-                         normaliser=connecteur.normaliser, declencheur=chargement.declencheur,
-                         auteur=chargement.auteur, chargement=chargement)
+    resultat = traiter_envoi(session, source_code=code, df_brut=brut, modele=connecteur.modele,
+                             normaliser=connecteur.normaliser, declencheur=chargement.declencheur,
+                             auteur=chargement.auteur, chargement=chargement)
+    if code == "BRH" and getattr(connecteur, "classeur", None) is not None:
+        from app.services.carte import actualiser_banques
+
+        carte = actualiser_banques(session, connecteur.classeur, connecteur.fichier, auteur=chargement.auteur)
+        resultat.message = f"{resultat.message or ''} {carte['message']}".strip()
+        session.commit()
+    return resultat
 
 
 def mettre_a_jour(session: Session, code: str, declencheur: str, auteur: str, client: httpx.Client | None = None) -> Chargement:

@@ -1,0 +1,141 @@
+code;nom;nom_source;departement_code;lon;lat
+HT-AR-anse-rouge;Anse-Rouge;Anse Rouge;HT-AR;-72.9558;19.6248
+HT-AR-desdunes;Desdunes;Desdunes;HT-AR;-72.6906;19.3148
+HT-AR-dessalines;Dessalines;Dessalines;HT-AR;-72.441;19.224
+HT-AR-ennery;Ennery;Ennery;HT-AR;-72.4743;19.4887
+HT-AR-gonaives;Gonaïves;Gonaives;HT-AR;-72.6842;19.4934
+HT-AR-grande-saline;Grande-Saline;Grande Saline;HT-AR;-72.6613;19.2573
+HT-AR-gros-morne;Gros-Morne;Gros Morne;HT-AR;-72.7155;19.7067
+HT-AR-l-estere;L'Estère;L'Estere;HT-AR;-72.6317;19.3658
+HT-AR-la-chapelle;La Chapelle;La Chapelle;HT-AR;-72.3549;18.9208
+HT-AR-marmelade;Marmelade;Marmelade;HT-AR;-72.3783;19.5271
+HT-AR-petite-riviere-de-l-artibonite;Petite-Rivière de l'Artibonite;Petite Riviere de l'Artibonite;HT-AR;-72.3393;19.0675
+HT-AR-saint-marc;Saint-Marc;Saint-Marc;HT-AR;-72.6287;19.1039
+HT-AR-saint-michel-de-l-attalaye;Saint-Michel-de-l'Attalaye;Saint-Michel de l'Attalaye;HT-AR;-72.3617;19.3487
+HT-AR-terre-neuve;Terre-Neuve;Terre Neuve;HT-AR;-72.7991;19.6217
+HT-AR-verrettes;Verrettes;Verrettes;HT-AR;-72.5024;19.0368
+HT-CE-belladere;Belladère;Belladere;HT-CE;-71.8114;18.8659
+HT-CE-boucan-carre;Boucan-Carré;Boucan Carre;HT-CE;-72.1548;18.9638
+HT-CE-cerca-carvajal;Cerca-Carvajal;Cerca Carvajal;HT-CE;-71.9223;19.2605
+HT-CE-cerca-la-source;Cerca-la-Source;Cerca la Source;HT-CE;-71.7314;19.1631
+HT-CE-hinche;Hinche;Hinche;HT-CE;-71.9753;19.1652
+HT-CE-lascahobas;Lascahobas;Lascahobas;HT-CE;-71.9696;18.8659
+HT-CE-maissade;Maïssade;Maissade;HT-CE;-72.1731;19.1886
+HT-CE-mirebalais;Mirebalais;Mirebalais;HT-CE;-72.0672;18.8
+HT-CE-saut-d-eau;Saut-d'Eau;Saut d'Eau;HT-CE;-72.242;18.8259
+HT-CE-savanette;Savanette;Savanette;HT-CE;-71.8449;18.7403
+HT-CE-thomassique;Thomassique;Thomassique;HT-CE;-71.8265;19.083
+HT-CE-thomonde;Thomonde;Thomonde;HT-CE;-71.9848;19.0001
+HT-GA-abricots;Abricots;Abricots;HT-GA;-74.3189;18.6145
+HT-GA-anse-d-hainault;Anse-d'Hainault;Anse d'Hainault;HT-GA;-74.4109;18.4641
+HT-GA-beaumont;Beaumont;Beaumont;HT-GA;-73.9817;18.4465
+HT-GA-bonbon;Bonbon;Bonbon;HT-GA;-74.2401;18.63
+HT-GA-chambellan;Chambellan;Chambellan;HT-GA;-74.3351;18.5188
+HT-GA-corail;Corail;Corail;HT-GA;-73.9014;18.5434
+HT-GA-dame-marie;Dame-Marie;Dame Marie;HT-GA;-74.3794;18.5681
+HT-GA-jeremie;Jérémie;Jeremie;HT-GA;-74.1558;18.5332
+HT-GA-les-irois;Les Irois;Les Irois;HT-GA;-74.3764;18.4042
+HT-GA-moron;Moron;Moron;HT-GA;-74.2813;18.4833
+HT-GA-pestel;Pestel;Pestel;HT-GA;-73.8455;18.4625
+HT-GA-roseaux;Roseaux;Roseaux;HT-GA;-74.0631;18.5023
+HT-ND-acul-du-nord;Acul-du-Nord;Acul du Nord;HT-ND;-72.3216;19.6699
+HT-ND-bahon;Bahon;Bahon;HT-ND;-72.1199;19.4526
+HT-ND-bas-limbe;Bas-Limbé;Bas Limbe;HT-ND;-72.3945;19.763
+HT-ND-borgne;Borgne;Borgne;HT-ND;-72.5722;19.8067
+HT-ND-cap-haitien;Cap-Haïtien;Cap Haitien;HT-ND;-72.2286;19.7497
+HT-ND-dondon;Dondon;Dondon;HT-ND;-72.2709;19.5228
+HT-ND-grande-riviere-du-nord;Grande-Rivière du Nord;Grande Riviere du Nord;HT-ND;-72.1638;19.5583
+HT-ND-la-victoire;La Victoire;La Victoire;HT-ND;-72.0202;19.3524
+HT-ND-limbe;Limbé;Limbe;HT-ND;-72.4169;19.6468
+HT-ND-limonade;Limonade;Limonade;HT-ND;-72.1035;19.6716
+HT-ND-milot;Milot;Milot;HT-ND;-72.2186;19.6472
+HT-ND-pignon;Pignon;Pignon;HT-ND;-72.086;19.3289
+HT-ND-pilate;Pilate;Pilate;HT-ND;-72.5409;19.686
+HT-ND-plaine-du-nord;Plaine-du-Nord;Plaine du Nord;HT-ND;-72.2593;19.6715
+HT-ND-plaisance;Plaisance;Plaisance;HT-ND;-72.4944;19.6001
+HT-ND-port-margot;Port-Margot;Port Margot;HT-ND;-72.4684;19.75
+HT-ND-quartier-morin;Quartier-Morin;Quartier Morin;HT-ND;-72.1666;19.6762
+HT-ND-ranquitte;Ranquitte;Ranquitte;HT-ND;-72.06;19.4029
+HT-ND-saint-raphael;Saint-Raphaël;Saint Raphael;HT-ND;-72.1817;19.3952
+HT-NE-capotille;Capotille;Capotille;HT-NE;-71.7028;19.4633
+HT-NE-caracol;Caracol;Caracol;HT-NE;-72.01;19.6793
+HT-NE-carice;Carice;Carice;HT-NE;-71.8224;19.3548
+HT-NE-ferrier;Ferrier;Ferrier;HT-NE;-71.7646;19.6443
+HT-NE-fort-liberte;Fort-Liberté;Fort Liberte;HT-NE;-71.8491;19.5668
+HT-NE-mombin-crochu;Mombin-Crochu;Mombin Crochu;HT-NE;-71.902;19.337
+HT-NE-mont-organise;Mont-Organisé;Mont Organise;HT-NE;-71.7797;19.3876
+HT-NE-ouanaminthe;Ouanaminthe;Ouanaminthe;HT-NE;-71.7714;19.4974
+HT-NE-perches;Perches;Perches;HT-NE;-71.9308;19.5154
+HT-NE-sainte-suzanne;Sainte-Suzanne;Sainte-Suzanne;HT-NE;-72.0614;19.5341
+HT-NE-terrier-rouge;Terrier-Rouge;Terrier Rouge;HT-NE;-71.944;19.6268
+HT-NE-trou-du-nord;Trou-du-Nord;Trou du Nord;HT-NE;-72.0127;19.5825
+HT-NE-vallieres;Vallières;Vallieres;HT-NE;-71.9474;19.4423
+HT-NI-anse-a-veau;Anse-à-Veau;Anse a Veau;HT-NI;-73.3183;18.4619
+HT-NI-arnaud;Arnaud;Arnaud;HT-NI;-73.3868;18.4482
+HT-NI-baraderes;Baradères;Baraderes;HT-NI;-73.6711;18.4753
+HT-NI-fonds-des-negres;Fonds-des-Nègres;Fonds des Negres;HT-NI;-73.2462;18.3848
+HT-NI-grand-boucan;Grand-Boucan;Grand Boucan;HT-NI;-73.6478;18.567
+HT-NI-l-asile;L'Asile;L'Asile;HT-NI;-73.3888;18.394
+HT-NI-miragoane;Miragoâne;Miragoane;HT-NI;-73.0526;18.3403
+HT-NI-paillant;Paillant;Paillant;HT-NI;-73.1835;18.4161
+HT-NI-petit-trou-de-nippes;Petit-Trou-de-Nippes;Petit Trou de Nippes;HT-NI;-73.4739;18.4534
+HT-NI-petite-riviere-de-nippes;Petite-Rivière de Nippes;Petite Riviere de Nippes;HT-NI;-73.1902;18.4485
+HT-NI-plaisance-du-sud;Plaisance-du-Sud;Plaisance du Sud;HT-NI;-73.5581;18.4253
+HT-NO-anse-a-foleur;Anse-à-Foleur;Anse a Foleur;HT-NO;-72.625;19.8629
+HT-NO-baie-de-henne;Baie-de-Henne;Baie de Henne;HT-NO;-73.2023;19.7093
+HT-NO-bassin-bleu;Bassin-Bleu;Bassin Bleu;HT-NO;-72.8486;19.7878
+HT-NO-bombardopolis;Bombardopolis;Bombardopolis;HT-NO;-73.3462;19.7017
+HT-NO-chansolme;Chansolme;Chansolme;HT-NO;-72.8112;19.8597
+HT-NO-jean-rabel;Jean-Rabel;Jean Rabel;HT-NO;-73.1411;19.8149
+HT-NO-la-tortue;La Tortue;La Tortue;HT-NO;-72.7875;20.0418
+HT-NO-mole-saint-nicolas;Môle-Saint-Nicolas;Mole Saint-Nicolas;HT-NO;-73.3761;19.7716
+HT-NO-port-de-paix;Port-de-Paix;Port de Paix;HT-NO;-72.9497;19.8394
+HT-NO-saint-louis-du-nord;Saint-Louis-du-Nord;Saint-Louis du Nord;HT-NO;-72.7046;19.8762
+HT-OU-anse-a-galets;Anse-à-Galets;Anse a Galets;HT-OU;-72.9145;18.8095
+HT-OU-arcahaie;Arcahaie;Arcahaie;HT-OU;-72.4932;18.8701
+HT-OU-cabaret;Cabaret;Cabaret;HT-OU;-72.4147;18.7701
+HT-OU-carrefour;Carrefour;Carrefour;HT-OU;-72.4185;18.4631
+HT-OU-cite-soleil;Cité Soleil;Cite Soleil;HT-OU;-72.3174;18.5953
+HT-OU-cornillon;Cornillon;Cornillon;HT-OU;-71.9307;18.6874
+HT-OU-croix-des-bouquets;Croix-des-Bouquets;Croix des Bouquets;HT-OU;-72.1931;18.5635
+HT-OU-delmas;Delmas;Delmas;HT-OU;-72.2872;18.5513
+HT-OU-fonds-verrettes;Fonds-Verrettes;Fonds Verrettes;HT-OU;-71.8405;18.3647
+HT-OU-ganthier;Ganthier;Ganthier;HT-OU;-72.0102;18.4859
+HT-OU-grand-goave;Grand-Goâve;Grand Goave;HT-OU;-72.7424;18.3617
+HT-OU-gressier;Gressier;Gressier;HT-OU;-72.5149;18.5118
+HT-OU-kenscoff;Kenscoff;Kenscoff;HT-OU;-72.293;18.4126
+HT-OU-leogane;Léogâne;Leogane;HT-OU;-72.5733;18.4429
+HT-OU-petionville;Pétion-Ville;Petionville;HT-OU;-72.2397;18.4837
+HT-OU-petit-goave;Petit-Goâve;Petit Goave;HT-OU;-72.9208;18.3624
+HT-OU-pointe-a-raquette;Pointe-à-Raquette;Pointe a Raquette;HT-OU;-73.1815;18.8583
+HT-OU-port-au-prince;Port-au-Prince;Port au Prince;HT-OU;-72.3337;18.5319
+HT-OU-tabarre;Tabarre;Tabarre;HT-OU;-72.2669;18.5718
+HT-OU-thomazeau;Thomazeau;Thomazeau;HT-OU;-72.1461;18.6674
+HT-SD-aquin;Aquin;Aquin;HT-SD;-73.216;18.2752
+HT-SD-arniquet;Arniquet;Arniquet;HT-SD;-73.8935;18.1424
+HT-SD-camp-perrin;Camp-Perrin;Camp Perrin;HT-SD;-73.8651;18.339
+HT-SD-cavaillon;Cavaillon;Cavaillon;HT-SD;-73.6325;18.3212
+HT-SD-chantal;Chantal;Chantal;HT-SD;-73.9747;18.2815
+HT-SD-chardonnieres;Chardonnières;Chardonnieres;HT-SD;-74.0945;18.3309
+HT-SD-coteaux;Côteaux;Coteaux;HT-SD;-74.0321;18.2428
+HT-SD-ile-a-vache;Île-à-Vache;Ile a Vache;HT-SD;-73.61;18.082
+HT-SD-les-anglais;Les Anglais;Les Anglais;HT-SD;-74.18;18.3465
+HT-SD-les-cayes;Les Cayes;Les Cayes;HT-SD;-73.7662;18.2588
+HT-SD-maniche;Maniche;Maniche;HT-SD;-73.7521;18.368
+HT-SD-port-salut;Port-Salut;Port Salut;HT-SD;-73.8985;18.1117
+HT-SD-port-a-piment;Port-à-Piment;Port a Piment;HT-SD;-74.0718;18.282
+HT-SD-roche-a-bateaux;Roche-à-Bateaux;Roche a Bateaux;HT-SD;-73.9686;18.1961
+HT-SD-saint-jean-du-sud;Saint-Jean-du-Sud;Saint-Jean du Sud;HT-SD;-73.8446;18.0706
+HT-SD-saint-louis-du-sud;Saint-Louis-du-Sud;Saint-Louis du Sud;HT-SD;-73.5241;18.277
+HT-SD-tiburon;Tiburon;Tiburon;HT-SD;-74.3163;18.3397
+HT-SD-torbeck;Torbeck;Torbeck;HT-SD;-73.8683;18.2429
+HT-SE-anse-a-pitres;Anse-à-Pitres;Anse a Pitres;HT-SE;-71.8039;18.1619
+HT-SE-bainet;Bainet;Bainet;HT-SE;-72.8206;18.2152
+HT-SE-belle-anse;Belle-Anse;Belle Anse;HT-SE;-72.0787;18.2764
+HT-SE-cayes-jacmel;Cayes-Jacmel;Cayes Jacmel;HT-SE;-72.4166;18.2803
+HT-SE-cotes-de-fer;Côtes-de-Fer;Cotes de Fer;HT-SE;-72.9537;18.2416
+HT-SE-grand-gosier;Grand-Gosier;Grand Gosier;HT-SE;-71.8989;18.2574
+HT-SE-jacmel;Jacmel;Jacmel;HT-SE;-72.5532;18.2876
+HT-SE-la-vallee-de-jacmel;La Vallée de Jacmel;La Vallee de Jacmel;HT-SE;-72.707;18.271
+HT-SE-marigot;Marigot;Marigot;HT-SE;-72.2984;18.2907
+HT-SE-thiotte;Thiotte;Thiotte;HT-SE;-71.8703;18.2093

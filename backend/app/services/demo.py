@@ -63,6 +63,9 @@ def exporter_demo(session: Session, dossier: Path) -> list[Path]:
     ecrits.append(_ecrire(dossier, "activites-parametres.json", parametres_activites(session=session, u=None)))
     ecrits.append(_ecrire(dossier, "saisies-parametres.json", parametres_saisies(session=session, u=None)))
     ecrits.append(_ecrire(dossier, "saisies.json", []))
+    from app.services.carte import resume_carte
+
+    ecrits.append(_ecrire(dossier, "carte.json", resume_carte(session)))
     for nom, contenu in json.loads(EXEMPLES.read_text(encoding="utf-8")).items():
         ecrits.append(_ecrire(dossier, nom, contenu))
     for code in session.scalars(select(Source.code)):

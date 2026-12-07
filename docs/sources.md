@@ -92,6 +92,27 @@ Données publiées sur brh.ht : publiques, donc admises dans le mode démonstrat
 - « Cartographie des points de services financiers » : page avec une image et un lien Tableau vide (`#`) ; aucun
   fichier de données exploitable.
 
+## Carte des points de service (07/12/2026)
+
+- **Contours** : geoBoundaries, Haïti ADM1 (10 départements) et ADM3 (140 communes), source FEWS NET 2018,
+  licence **CC BY 4.0** (attribution affichée sur la carte). Téléchargés par
+  `https://www.geoboundaries.org/api/current/gbOpen/HTI/ADM1/` et `.../ADM3/` le 07/12/2026. Départements simplifiés
+  dans `frontend/public/geo/departements.json` ; communes réduites à un point de repère dans
+  `backend/app/data/communes.csv` (codes ISO des départements identiques à ceux de la plateforme).
+- **Caisses populaires** : liste DIGCP « Liste de caisses agréées par la BRH_Février 2026 » (62 caisses, 111 points de
+  service). Chaque comptoir est rattaché à sa commune à la main dans `backend/app/data/points_caisses.csv`, d'après
+  l'adresse et la colonne « localisation comptoir » ; « a_verifier = oui » quand le lieu n'est pas une commune
+  connue (Cance, Peredo, Valère…). Deux caisses ne sont pas placées (CPTKC, CAP-AIDER : commune absente de l'adresse).
+  Commande : `python -m app.cli charger-caisses` (aussi lancée par `init` si la carte est vide).
+- **Banques** : feuille « dépôts à vue » du rapport statistique BRH (répartition des dépôts par banque et par
+  succursale). Une **présence bancaire** = une banque avec des dépôts dans une succursale nommée : approximation du
+  réseau d'agences, pas un recensement. Les lignes qui totalisent les suivantes (ex. Pétion-Ville) sont écartées.
+  Succursale → commune : `backend/app/data/succursales_communes.csv` (les sièges sociaux sont placés à
+  Port-au-Prince par défaut). Mise à jour automatique à chaque `maj BRH` ; une succursale nouvelle et non rattachée
+  est signalée dans le message du chargement et reste « non placée » jusqu'à son ajout dans le fichier.
+- Chaque point est placé **au centre de sa commune**. Pour l'adresse exacte, il faudra les coordonnées GPS des
+  comptoirs et des succursales (DIGCP, Supervision).
+
 ## Valeurs de contrôle (fiche, section 8.5) — retrouvées le 16/11/2026
 
 | Indicateur | Année | Source | Fiche | Valeur chargée | Écart |

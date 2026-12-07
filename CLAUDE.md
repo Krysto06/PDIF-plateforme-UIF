@@ -236,7 +236,9 @@ Le design suit les maquettes :
    - détail d'une connexion : tester, lancer une mise à jour, voir l'historique.
 3. **Contrôle qualité** : envoi à valider, résultat de chaque règle, commentaire, boutons accepter ou renvoyer, historique.
 4. **Dépôt (espace direction)** : les champs de la section 8.4, un récapitulatif de l'envoi, le téléchargement du modèle, le dépôt du fichier et la case « données agrégées uniquement ».
-5. **Catalogue des données** et **Rapports et exports** (CSV et Excel ; questionnaire FAS plus tard).
+5. **Carte des points de service** (07/12/2026) : vue 3D (three.js) par défaut et vue à plat avec tableau par
+   département ; caisses populaires (DIGCP) et présences bancaires (rapport statistique BRH), au centre de la commune.
+6. **Catalogue des données** et **Rapports et exports** (CSV et Excel ; questionnaire FAS plus tard).
 
 Accessibilité : vrais `<button>`, `<label>`, contraste suffisant, zones cliquables de 44 px minimum.
 

@@ -120,6 +120,7 @@ class ConnecteurBRH(ConnecteurAPI):
     def __init__(self, session: Session, client: httpx.Client | None = None):
         self.session = session
         self.client = client or httpx.Client(follow_redirects=True)
+        self.classeur, self.fichier = None, ""
         self.reglages = get_settings()
 
     def _series(self) -> dict[str, str]:
@@ -174,6 +175,7 @@ class ConnecteurBRH(ConnecteurAPI):
             classeur = openpyxl.load_workbook(io.BytesIO(contenu), read_only=True, data_only=True)
         except Exception as exc:
             raise ErreurSource(f"Rapport statistique illisible : {exc}") from exc
+        self.classeur = classeur  # gardé pour la carte des points de service (feuille « dépôts à vue »)
         lignes = []
         for code_serie, lecteur in (("rap-stats:nbre de cptes de dépôts:TOTAL", lire_comptes),
                                     ("rap-stats:nbre de prêts:TOTAL", lire_prets)):
@@ -192,7 +194,8 @@ class ConnecteurBRH(ConnecteurAPI):
         fichiers = self._fichiers()
         if not fichiers:
             raise ErreurSource("Aucun rapport statistique trouvé sur le site de la BRH.")
-        return self.lire(self._telecharger(fichiers[0]["source_url"]))
+        self.fichier = fichiers[0]["source_url"]
+        return self.lire(self._telecharger(self.fichier))
 
     def normaliser(self, df_brut: pd.DataFrame) -> pd.DataFrame:
         return df_brut.assign(source=self.code_source)

@@ -28,6 +28,12 @@ function simulerApi(role: "admin_uif" | "point_focal" | null) {
       departements: [{ code: "HT-SE", nom: "Sud-Est" }] });
     if (url.includes("/api/activites/resume")) return Response.json({ annee: 2026, nb_activites: 0, nb_sessions: 0,
       personnes_touchees: 0, part_femmes_pct: null, supports_distribues: 0, a_valider: 0 });
+    if (url.includes("/api/carte")) return Response.json({ departements: [{ code: "HT-SE", caisse: 14, banque: 4 }],
+      communes: [{ code: "HT-SE-jacmel", nom: "Jacmel", departement: "HT-SE", lon: -72.53, lat: 18.24, caisse: 5, banque: 4 }],
+      totaux: { caisse: 111, banque: 202, communes_servies: 82, communes: 140 }, non_places: [], a_verifier: [],
+      sources: { caisse: "BRH — DIGCP" }, attribution: "Contours : geoBoundaries" });
+    if (url.includes("/geo/departements.json")) return Response.json({ features: [{ properties: { code: "HT-SE", nom: "Sud-Est" },
+      geometry: { type: "Polygon", coordinates: [[[-72.6, 18.2], [-72.4, 18.2], [-72.4, 18.3], [-72.6, 18.2]]] } }] });
     if (url.includes("/api/public/directions")) return Response.json([{ code: "DMAE", nom: "Direction Monnaie et Analyse Économique" }]);
     return Response.json([]);
   });
@@ -123,4 +129,15 @@ test("activités : le total se calcule et « Autre » ouvre une case à remplir"
   expect(screen.getByLabelText("Total (EF-02)")).toHaveTextContent("122");
   fireEvent.change(screen.getByLabelText("Public visé"), { target: { value: "autre" } });
   expect(screen.getByLabelText("Précisez le public visé")).toBeInTheDocument();
+});
+
+test("carte : chiffres clés, vue à plat et tableau par département", async () => {
+  sessionStorage.setItem("pdif.jeton", "jeton");
+  simulerApi("admin_uif");
+  afficher("/carte");
+  expect(await screen.findByRole("heading", { name: "Carte des points de service" })).toBeInTheDocument();
+  expect(await screen.findByText("82 / 140")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Vue à plat" }));
+  expect(await screen.findByRole("img", { name: /Carte à plat/ })).toBeInTheDocument();
+  expect(screen.getByRole("cell", { name: "Sud-Est" })).toBeInTheDocument();
 });

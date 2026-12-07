@@ -4,13 +4,14 @@ import { DEMO } from "../api";
 import { useAuth } from "../auth";
 import {
   IconeCatalogue, IconeConnexion, IconeBouclier, IconeDepot, IconeFermer, IconeRapport, IconeSortie, IconeTableau,
-  IconeUtilisateurs, IconeActivite,
+  IconeUtilisateurs, IconeActivite, IconeCarte,
 } from "./Icones";
 
 type Lien = { vers: string; libelle: string; icone: ReactElement };
 
 const LIENS_UIF: Lien[] = [
   { vers: "/", libelle: "Tableau de bord", icone: <IconeTableau /> },
+  { vers: "/carte", libelle: "Carte des points de service", icone: <IconeCarte /> },
   { vers: "/connexions", libelle: "Sources et connexions", icone: <IconeConnexion /> },
   { vers: "/qualite", libelle: "Contrôle qualité", icone: <IconeBouclier /> },
   { vers: "/depot", libelle: "Dépôt de données", icone: <IconeDepot /> },

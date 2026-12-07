@@ -9,6 +9,7 @@ import { FournisseurAuth, useAuth } from "./auth";
 import Layout from "./components/Layout";
 import Acces from "./pages/Acces";
 import Activites from "./pages/Activites";
+import CartePage from "./pages/CartePage";
 import Catalogue from "./pages/Catalogue";
 import Connexions from "./pages/Connexions";
 import Dashboard from "./pages/Dashboard";
@@ -34,6 +35,7 @@ export function Application() {
       <Route path="/demande-acces" element={<DemandeAcces />} />
       <Route element={<Protege><Layout /></Protege>}>
         <Route index element={<Protege uif><Dashboard /></Protege>} />
+        <Route path="carte" element={<Protege uif><CartePage /></Protege>} />
         <Route path="connexions" element={<Protege uif><Connexions /></Protege>} />
         <Route path="qualite" element={<Protege uif><Qualite /></Protege>} />
         <Route path="catalogue" element={<Protege uif><Catalogue /></Protege>} />
