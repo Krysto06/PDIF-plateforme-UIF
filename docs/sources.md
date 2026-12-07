@@ -112,6 +112,25 @@ Données publiées sur brh.ht : publiques, donc admises dans le mode démonstrat
   est signalée dans le message du chargement et reste « non placée » jusqu'à son ajout dans le fichier.
 - Chaque point est placé **au centre de sa commune**. Pour l'adresse exacte, il faudra les coordonnées GPS des
   comptoirs et des succursales (DIGCP, Supervision).
+- **Évolution du réseau bancaire** (07/12/2026) : le rapport de référence est `Trim-3-2022.xlsx` (arrêté au
+  30 juin 2022, réglage `BRH_REFERENCE_CARTE=2022-3`), lu avec la même méthode et gardé en points `banque_ref`. Il est
+  chargé automatiquement à la première `maj BRH`, ou par `python -m app.cli carte-reference`. Résultat au 30 juin 2026 :
+  198 présences distinctes en 2022, 200 en 2026 ; 9 disparues (Martissant, Rue du Quai, Diquini, Varreux,
+  Delmas-Aéroport, Delmas 53, Delmas K-Dis, Aéroport BUH, siège de Citibank/CBNA) et 11 apparues (surtout Delmas et
+  Pétion-Ville, plus Anse-à-Veau et Côteaux). **Limite** : la feuille « dépôts à vue » recense les dépôts par
+  succursale, pas les agences ouvertes ; une agence pillée peut y rester. L'étude BRH « Impact de l'insécurité sur
+  le capital humain – Secteur financier » (mai 2024, brh.ht) signale 23 succursales entravées sans en donner la
+  liste : la liste des agences fermées ou perturbées est à demander à la Supervision (DSBIF) et à la DIGCP.
+- **Population des communes** (07/12/2026) : IHSI, « Estimations désagrégées de la population haïtienne en 2024 »
+  (DSDS, juillet 2024, PDF de 509 pages), page
+  `https://ihsi.gouv.ht/statistiques/statistiques_demographiques_et_sociales/projections_et_estimations_de_la_population`.
+  Tableaux 240 à 258 (annexe 35) : population totale, par sexe et de 18 ans et plus, par commune. 140 communes lues ;
+  sommes vérifiées contre le total national publié (11 867 032 habitants, 7 427 007 adultes). Rapprochement des noms
+  avec geoBoundaries : articles ignorés (« Cayes » = « Les Cayes ») et trois orthographes alignées à la main
+  (Ranquite → Ranquitte, Roche à Bateau → Roche-à-Bateaux, Anse-à-Pitre → Anse-à-Pitres). Commande :
+  `python -m app.cli charger-population` (téléchargement) ou `charger-population fichier.pdf`.
+  La carte en tire les **points de service pour 100 000 adultes** (même unité qu'ACC-01) et les communes peuplées
+  sans aucun point (1 303 346 adultes dans 58 communes au 07/12/2026).
 
 ## Valeurs de contrôle (fiche, section 8.5) — retrouvées le 16/11/2026
 
@@ -128,6 +147,10 @@ données FAS et a intégré une révision. Les deux sources restent stockées s�
 ## IHSI
 
 Pas d'API publique connue au 16/11/2026 : import de fichiers (modèle `templates/ihsi_population_v1.xlsx`).
+Vérifié le 07/12/2026 : le site `ihsi.gouv.ht` n'est pas un site WordPress (`/wp-json` renvoie une page 404) ;
+il publie des PDF (estimations de population, bulletins de l'IPC). La population des communes est lue dans le PDF
+(voir « Carte des points de service » ci-dessus). Le document annonce des versions Excel des tableaux : à utiliser
+dès qu'elles seront en ligne.
 Départements identifiés par leur code ISO 3166-2:HT (HT-AR, HT-CE, HT-GA, HT-NI, HT-ND, HT-NE, HT-NO, HT-OU, HT-SD,
 HT-SE). **À confirmer** : la correspondance avec la codification propre de l'IHSI, si ses fichiers l'utilisent.
 
@@ -138,5 +161,7 @@ HT-SE). **À confirmer** : la correspondance avec la codification propre de l'IH
 
 ## Journal
 
+- **07/12/2026** : `www.brh.ht` (rapports 2022 à 2026, étude sur l'insécurité) et `ihsi.gouv.ht` (PDF de population)
+  joignables depuis l'environnement de développement ; lectures vérifiées sur les vrais fichiers.
 - **16/11/2026** : accès réseau à `api.worldbank.org` et `api.imf.org` ouvert dans l'environnement de développement
   (approuvé par Krystofia). Codes vérifiés, premiers chargements réels effectués.

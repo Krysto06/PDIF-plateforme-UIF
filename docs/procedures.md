@@ -50,6 +50,14 @@ ouvrir le fichier, repérer le changement, adapter `backend/app/connectors/brh.p
 - **Caisses populaires** : quand la DIGCP publie une nouvelle liste, mettre à jour
   `backend/app/data/points_caisses.csv` (une ligne par comptoir), puis `python -m app.cli charger-caisses`.
 - La liste des rattachements à vérifier est en bas de la page Carte : à envoyer à la DIGCP et à la Supervision.
+- **Population des communes** (IHSI) : `python -m app.cli charger-population` télécharge le PDF des estimations
+  depuis le site de l'IHSI et le lit (environ 30 secondes). Si le serveur n'a pas accès à Internet, télécharger le PDF
+  à la main puis `python -m app.cli charger-population estimations.pdf`. La commande refuse d'écrire si elle lit moins
+  de 130 communes (présentation changée). Une commune « non rattachée » se corrige dans `VARIANTES_IHSI`
+  (`backend/app/services/carte.py`).
+- **Réseau de référence** (évolution depuis juin 2022) : chargé tout seul à la première `maj BRH`. Pour changer de
+  date de référence, modifier `BRH_REFERENCE_CARTE` dans `.env` (ex. `2023-3` = rapport au 30 juin 2023), puis
+  `python -m app.cli carte-reference`.
 
 ### Traiter une demande d'accès (agents des autres directions)
 

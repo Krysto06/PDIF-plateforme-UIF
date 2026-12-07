@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, telecharger, type Chargement, type EtatSource } from "../api";
 import { useAuth } from "../auth";
-import { dateHeure, nombre } from "../format";
+import { dateHeure, nombre, calendrierEnClair } from "../format";
 import { Bandeau, Bouton, EnTete, Section } from "../components/Layout";
 import StatusBadge from "../components/StatusBadge";
 
@@ -11,7 +11,7 @@ type Test = { ok: boolean; message: string; details: string[] };
 const DESCRIPTIONS: Record<string, string> = {
   WB: "API Indicators v2, sans clé. WDI et Global Findex.",
   FMI: "API SDMX 3.0, jeu de données IMF.STA:FAS.",
-  IHSI: "Pas d'API publique : import de fichiers Excel ou CSV.",
+  IHSI: "Pas d'API ni d'accès WordPress : publie des PDF. Population des communes (estimations 2024) lue dans le PDF pour la carte ; autres tableaux par import Excel ou CSV.",
   BRH: "Rapports statistiques trimestriels des banques, lus sur le site WordPress de la BRH.",
 };
 
@@ -105,7 +105,7 @@ export default function Connexions() {
             </div>
           )}>
           <dl className="m-0 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
-            <div><dt className="text-xs font-semibold text-discret">Calendrier automatique</dt><dd className="m-0">{source.calendrier_cron ? `cron « ${source.calendrier_cron} »` : "Manuel"}</dd></div>
+            <div><dt className="text-xs font-semibold text-discret">Calendrier automatique</dt><dd className="m-0">{calendrierEnClair(source.calendrier_cron)}</dd></div>
             <div><dt className="text-xs font-semibold text-discret">Alerte de retard après</dt><dd className="m-0">{source.delai_alerte_jours ? `${source.delai_alerte_jours} jours` : "—"}</dd></div>
             <div><dt className="text-xs font-semibold text-discret">Dernier chargement</dt><dd className="m-0">{source.dernier_chargement ? `#${source.dernier_chargement.id} — ${source.dernier_chargement.statut}` : "Aucun"}</dd></div>
           </dl>

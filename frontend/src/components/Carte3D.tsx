@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { BLEU_BANQUE, JAUNE, LARGEUR, HAUTEUR, polygones, teinte, valeurCom, valeurDep, type Calque, type Carte, type Contours } from "./carte";
+import { BLEU_BANQUE, JAUNE, LARGEUR, HAUTEUR, polygones, teinte, texteCom, texteDep, valeurCom, valeurDep, type Calque, type Carte, type Contours, type Mesure } from "./carte";
 
-type Props = { carte: Carte; contours: Contours; calque: Calque; rotation: boolean; nomsDep: Record<string, string>;
+type Props = { carte: Carte; contours: Contours; calque: Calque; mesure: Mesure; rotation: boolean; nomsDep: Record<string, string>;
   surIndisponible: () => void };
 
 // Vue 3D : départements en relief (hauteur et couleur selon le nombre de points), une colonne par commune servie.
 // three.js est chargé seulement quand la vue s'affiche, pour garder l'application légère.
-export default function Carte3D({ carte, contours, calque, rotation, nomsDep, surIndisponible }: Props) {
+export default function Carte3D({ carte, contours, calque, mesure, rotation, nomsDep, surIndisponible }: Props) {
   const zone = useRef<HTMLDivElement>(null);
   const [bulle, setBulle] = useState<{ x: number; y: number; titre: string; ligne: string } | null>(null);
   const rotationRef = useRef(rotation);
@@ -47,12 +47,12 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
       scene.add(sol);
 
       const parDep = Object.fromEntries(carte.departements.map((d) => [d.code, d]));
-      const max = Math.max(1, ...carte.departements.map((d) => valeurDep(d, calque)));
+      const max = Math.max(1, ...carte.departements.map((d) => valeurDep(d, calque, mesure)));
       const cibles: InstanceType<typeof THREE.Mesh>[] = [];
       const reliefs: InstanceType<typeof THREE.Mesh>[] = [];
       contours.features.forEach((f) => {
         const d = parDep[f.properties.code];
-        const v = valeurDep(d, calque), t = Math.sqrt(v / max), h = 6 + t * 22;
+        const v = valeurDep(d, calque, mesure), t = Math.sqrt(v / max), h = 6 + t * 22;
         polygones(f.geometry).forEach((poly) => {
           const forme = new THREE.Shape(poly.map(([x, y]) => new THREE.Vector2(x - LARGEUR / 2, -(y - HAUTEUR / 2))));
           const g = new THREE.ExtrudeGeometry(forme, { depth: h, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.6, bevelSegments: 1 });
@@ -63,7 +63,7 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
           ]);
           m.castShadow = true;
           m.receiveShadow = true;
-          m.userData = { titre: f.properties.nom, ligne: `${(d?.caisse ?? 0) + (d?.banque ?? 0)} points : ${d?.caisse ?? 0} de caisses, ${d?.banque ?? 0} bancaires` };
+          m.userData = { titre: f.properties.nom, ligne: texteDep(d) };
           scene.add(m);
           reliefs.push(m);
           cibles.push(m);
@@ -86,7 +86,7 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
             new THREE.MeshStandardMaterial({ color: new THREE.Color(couleur), roughness: 0.45, metalness: 0.1 }));
           m.position.set(px + dx, base + h / 2, py);
           m.castShadow = true;
-          m.userData = { titre: `${c.nom} (${nomsDep[c.departement] ?? c.departement})`, ligne: `${c.caisse} point(s) de caisses · ${c.banque} présence(s) bancaire(s)` };
+          m.userData = { titre: `${c.nom} (${nomsDep[c.departement] ?? c.departement})`, ligne: texteCom(c) };
           scene.add(m);
           cibles.push(m);
         };
@@ -155,7 +155,7 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
       };
     }).catch(() => surIndisponible());
     return () => { arrete = true; nettoyer(); };
-  }, [carte, contours, calque, nomsDep, surIndisponible]);
+  }, [carte, contours, calque, mesure, nomsDep, surIndisponible]);
 
   return (
     <div ref={zone} className="relative h-[520px] w-full cursor-grab touch-none overflow-hidden rounded-xl bg-ciel-pale"

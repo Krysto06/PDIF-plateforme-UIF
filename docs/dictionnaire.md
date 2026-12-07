@@ -80,9 +80,11 @@ stocké dans `DOSSIER_FICHIERS/activites/`, hors du dépôt), `rapport_sans_nom_
 à valider / validée / renvoyée), `auteur`, `validee_par`, `validee_le`, `motif_renvoi`, `chargement_id`.
 
 **commune** — `code` (ex. HT-OU-delmas), `nom`, `nom_source` (geoBoundaries), `departement_code`, `lon`, `lat`
-(point de repère de la commune pour la carte). 140 lignes depuis `app/data/communes.csv`.
+(point de repère de la commune pour la carte). 140 lignes depuis `app/data/communes.csv`. Population (IHSI,
+commande `charger-population`) : `population` (totale), `adultes` (18 ans et plus), `population_annee`,
+`population_source` ; vides tant que le PDF n'est pas chargé.
 
-**point_service** — point de la carte. `type` (caisse / banque), `institution`, `lieu` (comptoir ou succursale),
+**point_service** — point de la carte. `type` (caisse / banque / banque_ref : réseau bancaire du rapport de référence, juin 2022, pour l'évolution), `institution`, `lieu` (comptoir ou succursale),
 `commune_id` (vide si non placé), `departement_code`, `a_verifier`, `source`, `cree_le`. Chaque type est remplacé en
 bloc à chaque mise à jour de sa source, avec une ligne dans le journal (`carte:mise à jour`).
 

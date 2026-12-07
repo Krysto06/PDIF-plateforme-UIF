@@ -56,6 +56,16 @@ def executer(session: Session, chargement_id: int, client: httpx.Client | None =
 
         carte = actualiser_banques(session, connecteur.classeur, connecteur.fichier, auteur=chargement.auteur)
         resultat.message = f"{resultat.message or ''} {carte['message']}".strip()
+        # Réseau de référence (juin 2022) pour l'évolution : chargé une seule fois, au premier passage
+        from app.models import PointService
+        from app.services.carte import charger_reference_banques
+
+        if session.scalar(select(PointService.id).where(PointService.type == "banque_ref").limit(1)) is None:
+            try:
+                ref = charger_reference_banques(session, auteur=chargement.auteur, client=client)
+                resultat.message = f"{resultat.message} {ref['message']}"
+            except (ErreurSource, ValueError) as exc:
+                resultat.message = f"{resultat.message} Réseau de référence non chargé : {exc}"
         session.commit()
     return resultat
 

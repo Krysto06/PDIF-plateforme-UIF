@@ -240,6 +240,9 @@ Le design suit les maquettes :
 4. **Dépôt (espace direction)** : les champs de la section 8.4, un récapitulatif de l'envoi, le téléchargement du modèle, le dépôt du fichier et la case « données agrégées uniquement ».
 5. **Carte des points de service** (07/12/2026) : vue 3D (three.js) par défaut et vue à plat avec tableau par
    département ; caisses populaires (DIGCP) et présences bancaires (rapport statistique BRH), au centre de la commune.
+   Date des données écrite juste sous la carte ; vue « Évolution depuis juin 2022 » (réseau bancaire comparé au
+   rapport de référence, zoom sur l'aire métropolitaine) ; population IHSI 2024 par commune → points pour 100 000
+   adultes et communes peuplées sans aucun point.
 6. **Catalogue des données** et **Rapports et exports** (CSV et Excel ; questionnaire FAS plus tard).
 
 Accessibilité : vrais `<button>`, `<label>`, contraste suffisant, zones cliquables de 44 px minimum.

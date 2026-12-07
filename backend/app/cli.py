@@ -6,6 +6,9 @@
     python -m app.cli maj WB                     # mise à jour Banque mondiale (ou FMI)
     python -m app.cli importer-ihsi fichier.xlsx
     python -m app.cli chargements                # derniers chargements et leur statut
+    python -m app.cli charger-population         # population des communes (PDF de l'IHSI, téléchargé)
+    python -m app.cli charger-population estimations.pdf   # … ou depuis un PDF déjà enregistré
+    python -m app.cli carte-reference            # réseau bancaire de référence (rapport BRH au 30 juin 2022)
 """
 import argparse
 import getpass
@@ -33,6 +36,9 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("fichier")
     sous.add_parser("chargements", help="Lister les derniers chargements")
     sous.add_parser("charger-caisses", help="Charger la carte des caisses populaires (app/data/points_caisses.csv)")
+    pp = sous.add_parser("charger-population", help="Population des communes depuis le PDF de l'IHSI")
+    pp.add_argument("fichier", nargs="?", help="PDF déjà téléchargé (sinon, téléchargement depuis le site de l'IHSI)")
+    sous.add_parser("carte-reference", help="Réseau bancaire de référence pour l'évolution (rapport BRH, réglage BRH_REFERENCE_CARTE)")
     d = sous.add_parser("exporter-demo", help="Figer les données publiques pour le mode démonstration de l'interface")
     d.add_argument("dossier", nargs="?", default="../frontend/public/demo")
     args = p.parse_args(argv)
@@ -71,6 +77,30 @@ def main(argv: list[str] | None = None) -> int:
             from app.services.carte import charger_caisses
 
             print(f"Carte : {charger_caisses(session, auteur='cli')} comptoirs de caisses populaires chargés.")
+        elif args.commande == "charger-population":
+            from app.services.carte import charger_population
+
+            try:
+                if args.fichier:
+                    chemin = Path(args.fichier)
+                    r = charger_population(session, chemin.read_bytes(), chemin.name, auteur="cli")
+                else:
+                    print("Téléchargement et lecture du PDF de l'IHSI (509 pages, environ 30 secondes)…")
+                    r = charger_population(session, auteur="cli")
+            except (OSError, ValueError) as exc:
+                print(f"Erreur : {exc}")
+                return 1
+            print(f"Population : {r['message']}.")
+            print(f"  Total lu : {r['total']:,} habitants dont {r['adultes']:,} de 18 ans et plus.".replace(",", " "))
+        elif args.commande == "carte-reference":
+            from app.connectors.base import ErreurSource
+            from app.services.carte import charger_reference_banques
+
+            try:
+                print(charger_reference_banques(session, auteur="cli")["message"])
+            except (ErreurSource, ValueError) as exc:
+                print(f"Erreur : {exc}")
+                return 1
         elif args.commande == "maj":
             from app.services.mises_a_jour import mettre_a_jour
 

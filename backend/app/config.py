@@ -33,6 +33,13 @@ class Settings(BaseSettings):
     # Site de la BRH (interface WordPress publique, vérifiée le 07/12/2026)
     brh_base_url: str = "https://www.brh.ht"
     brh_page_rapports: str = "rapports-statistiques-2"
+    # Rapport de référence pour l'évolution du réseau bancaire sur la carte : « exercice-trimestre » d'après le nom
+    # du fichier BRH. « 2022-3 » = Trim-3-2022.xlsx, arrêté au 30 juin 2022 (avant la période étudiée par la BRH
+    # dans « Impact de l'insécurité… », juin 2023 – mars 2024).
+    brh_reference_carte: str = "2022-3"
+    # Page de l'IHSI qui publie les estimations de population (PDF, pas d'API ; vérifiée le 07/12/2026)
+    ihsi_page_population: str = ("https://ihsi.gouv.ht/statistiques/statistiques_demographiques_et_sociales/"
+                                 "projections_et_estimations_de_la_population")
     imf_agence: str = "IMF.STA"
     imf_jeu_fas: str = "FAS"
     http_timeout_secondes: float = 25.0

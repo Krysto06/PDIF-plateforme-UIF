@@ -339,6 +339,12 @@ class Commune(Base):
     departement_code: Mapped[str] = mapped_column(String(10))
     lon: Mapped[float] = mapped_column(Float)
     lat: Mapped[float] = mapped_column(Float)
+    # Estimations de l'IHSI (PDF « Estimations désagrégées de la population », chargées par la commande
+    # « charger-population ») : population totale et population de 18 ans et plus
+    population: Mapped[int | None] = mapped_column(Integer)
+    adultes: Mapped[int | None] = mapped_column(Integer)
+    population_annee: Mapped[int | None] = mapped_column(Integer)
+    population_source: Mapped[str | None] = mapped_column(String(250))
 
 
 class PointService(Base):
@@ -347,7 +353,7 @@ class PointService(Base):
 
     __tablename__ = "point_service"
     id: Mapped[int] = mapped_column(primary_key=True)
-    type: Mapped[str] = mapped_column(String(20))  # caisse | banque
+    type: Mapped[str] = mapped_column(String(20))  # caisse | banque | banque_ref (réseau de référence, juin 2022)
     institution: Mapped[str] = mapped_column(String(120))
     lieu: Mapped[str] = mapped_column(String(250))
     commune_id: Mapped[int | None] = mapped_column(ForeignKey("commune.id"))
