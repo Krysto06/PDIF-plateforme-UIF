@@ -8,7 +8,7 @@ ROUTES_UIF = ["/api/kpi", "/api/tableau-de-bord", "/api/catalogue", "/api/source
 
 
 def test_connexion_refusee_avec_mauvais_mot_de_passe(client, comptes):
-    r = client.post("/api/auth/connexion", json={"identifiant": "admin@test", "mot_de_passe": "faux"})
+    r = client.post("/api/auth/connexion", json={"identifiant": "admin@brh.ht", "mot_de_passe": "faux"})
     assert r.status_code == 401
 
 
@@ -50,7 +50,7 @@ def test_point_focal_voit_l_espace_depot(client, comptes):
 
 
 def test_mot_de_passe_trop_court_refuse(client, comptes):
-    r = client.post("/api/utilisateurs", json={"identifiant": "x@test", "nom": "X", "role": "cadre_uif",
+    r = client.post("/api/utilisateurs", json={"identifiant": "x@brh.ht", "nom": "X", "role": "cadre_uif",
                                                "mot_de_passe": "court"}, headers=entetes(client, comptes["admin"]))
     assert r.status_code == 422
 
@@ -58,4 +58,4 @@ def test_mot_de_passe_trop_court_refuse(client, comptes):
 def test_connexions_tracees_dans_le_journal(client, comptes):
     entetes(client, comptes["cadre"])
     journal = client.get("/api/journal", headers=entetes(client, comptes["admin"])).json()
-    assert any(j["action"] == "connexion" and j["utilisateur"] == "cadre@test" for j in journal)
+    assert any(j["action"] == "connexion" and j["utilisateur"] == "cadre@brh.ht" for j in journal)

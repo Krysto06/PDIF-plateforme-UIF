@@ -68,10 +68,10 @@ def comptes(session):
     direction = Direction(code="DSF", nom="Direction de test (fictive)")
     session.add_all([direction, Institution(nom="Banque fictive A", type_institution=banque)])
     session.commit()
-    creer_compte(session, "admin@test", "Admin Test", "admin_uif", MOT_DE_PASSE)
-    creer_compte(session, "cadre@test", "Cadre Test", "cadre_uif", MOT_DE_PASSE)
-    creer_compte(session, "focal@test", "Point focal Test", "point_focal", MOT_DE_PASSE, "DSF")
-    return {"admin": "admin@test", "cadre": "cadre@test", "focal": "focal@test"}
+    creer_compte(session, "admin@brh.ht", "Admin Test", "admin_uif", MOT_DE_PASSE)
+    creer_compte(session, "cadre@brh.ht", "Cadre Test", "cadre_uif", MOT_DE_PASSE)
+    creer_compte(session, "focal@brh.ht", "Point focal Test", "point_focal", MOT_DE_PASSE, "DSF")
+    return {"admin": "admin@brh.ht", "cadre": "cadre@brh.ht", "focal": "focal@brh.ht"}
 
 
 @pytest.fixture()

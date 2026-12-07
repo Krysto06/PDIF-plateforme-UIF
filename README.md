@@ -26,7 +26,9 @@ La fiche de mise en œuvre est dans [`CLAUDE.md`](CLAUDE.md).
 | 14 | Mises à jour planifiées, retards signalés | ✅ |
 | 15 | Exports, documentation, procédure d'installation BRH | ✅ procédure rédigée, **non appliquée** |
 
-Tests : 88 tests backend (pytest) et 4 tests interface (Vitest).
+| 16 | Page d'entrée sur une colonne, connexion par email `@brh.ht`, demandes d'accès des autres directions, palette bleu marine et jaune (07/12/2026) | ✅ |
+
+Tests : 97 tests backend (pytest) et 7 tests interface (Vitest).
 
 ## Voir la démonstration (sans rien installer)
 
@@ -34,7 +36,7 @@ Le **mode démonstration** affiche toute l'interface en lecture seule, avec les 
 Banque mondiale figées dans `frontend/public/demo/`. Il ne demande aucun serveur.
 
 - **StackBlitz** (dans le navigateur) : ouvrir
-  https://stackblitz.com/github/Krysto06/plateforme-de-donn-e-de-l-unit-d-inclusion-financi-re-/tree/main/frontend
+  https://stackblitz.com/github/Krysto06/PDIF-plateforme-UIF/tree/main/frontend
   (si le dépôt est privé, StackBlitz demande de se connecter avec GitHub).
 - **Sur son ordinateur** : `cd frontend && npm install && npm run demo`.
 - **Netlify** : le fichier `netlify.toml` est prêt (publie le mode démonstration, non indexé par les moteurs de recherche).
@@ -72,7 +74,7 @@ cd backend && .venv/bin/alembic upgrade head && .venv/bin/python -m app.cli init
 ```
 
 ```bash
-cd backend && .venv/bin/python -m app.cli creer-utilisateur krystofia "Krystofia K. Elien" admin_uif
+cd backend && .venv/bin/python -m app.cli creer-utilisateur prenom.nom@brh.ht "Krystofia K. Elien" admin_uif
 ```
 
 ```bash

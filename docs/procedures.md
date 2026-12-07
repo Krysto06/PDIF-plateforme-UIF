@@ -9,10 +9,23 @@ Voir la section « Lancement » du `README.md`.
 
 ## 2. Gérer les comptes
 
+- **L'identifiant d'un compte est l'adresse email de la BRH** (`…@brh.ht`, réglable par `DOMAINE_EMAIL` dans `.env`).
+  Toute autre adresse est refusée (décision du 07/12/2026).
 - Créer un compte (le mot de passe est demandé sans s'afficher, 12 caractères au moins) :
-  `python -m app.cli creer-utilisateur prenom.nom "Prénom Nom" admin_uif`
+  `python -m app.cli creer-utilisateur prenom.nom@brh.ht "Prénom Nom" admin_uif`
   Rôles : `admin_uif` (tout), `cadre_uif` (lecture de l'espace UIF), `point_focal` (dépôt, avec `--direction CODE`).
-- Une direction doit exister avant son point focal : `POST /api/directions` (page /docs) avec un code et un nom.
+- Les 24 directions, unités et entités de la BRH sont chargées par `python -m app.cli init` (liste reprise de
+  brh.ht, page « Directions et Unités », le 07/12/2026). Pour en ajouter une : `POST /api/directions`.
+
+### Traiter une demande d'accès (agents des autres directions)
+
+1. L'agent clique sur « Demander un accès » sous le formulaire de connexion et indique son nom, son email `@brh.ht`
+   et sa direction (ou « Autre, préciser »).
+2. L'administratrice ouvre **Demandes d'accès** dans le menu. Elle vérifie la direction de rattachement (obligatoire
+   si l'agent a choisi « Autre »), puis clique sur **Accepter et créer le compte**, ou écrit un motif et clique sur **Refuser**.
+3. Si elle accepte, un compte « point focal » est créé et un **mot de passe provisoire s'affiche une seule fois**.
+   Elle le transmet à l'agent par email. Il n'est conservé que sous forme hachée.
+4. Tout est tracé dans le journal (`accès:demande`, `accès:acceptation`, `accès:refus`).
 
 ## 3. Mettre à jour une source API
 

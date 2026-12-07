@@ -55,7 +55,7 @@ export default function Catalogue() {
                 <option value="">Aucune</option>{["FMI", "WB", "IHSI", "UIF", "DIR"].map((s) => <option key={s}>{s}</option>)}
               </select></label>
             <label className="flex min-h-[44px] items-center gap-3 text-sm">
-              <input type="checkbox" className="h-5 w-5 accent-[#1a365d]" checked={edition.actif} onChange={(e) => setEdition({ ...edition, actif: e.target.checked })} />
+              <input type="checkbox" className="h-5 w-5 accent-marine" checked={edition.actif} onChange={(e) => setEdition({ ...edition, actif: e.target.checked })} />
               KPI actif (décoché : retiré du tableau de bord, valeurs conservées)
             </label>
           </div>

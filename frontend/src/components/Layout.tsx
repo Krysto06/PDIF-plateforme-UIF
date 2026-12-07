@@ -18,7 +18,7 @@ export default function Layout() {
           <span className="text-lg font-bold">PDIF</span>
         </header>
         {DEMO && (
-          <div role="note" className="border-b border-[#e8c879] bg-[#fff6e0] px-4 py-2.5 text-[13px] text-[#5c4300] sm:px-6 lg:px-10">
+          <div role="note" className="border-b border-[#e8dc4a] bg-[#fdfbe0] px-4 py-2.5 text-[13px] text-[#5c5200] sm:px-6 lg:px-10">
             <strong>Prototype de démonstration non officiel</strong> — lecture seule, données publiques du FMI et de la
             Banque mondiale figées. Les actions (mises à jour, validation, dépôt) demandent la version installée sur un serveur.
           </div>
@@ -76,11 +76,11 @@ export function Bandeau({ children, ton = "attention" }: { children: ReactNode; 
 }
 
 export function Bouton({ children, variante = "principal", ...props }:
-  ButtonHTMLAttributes<HTMLButtonElement> & { variante?: "principal" | "secondaire" | "or" | "danger" }) {
+  ButtonHTMLAttributes<HTMLButtonElement> & { variante?: "principal" | "secondaire" | "jaune" | "danger" }) {
   const styles = {
     principal: "bg-marine text-white hover:bg-marine-fonce",
     secondaire: "bg-white text-marine border border-champ hover:border-marine",
-    or: "bg-or text-marine hover:brightness-95",
+    jaune: "bg-jaune text-marine hover:brightness-95",
     danger: "bg-white text-[#a1260f] border border-[#efb1a3] hover:bg-[#fde7e2]",
   }[variante];
   return (

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     # Sécurité : clé de signature des jetons de connexion. OBLIGATOIRE, uniquement dans .env.
     secret_key: str = Field(min_length=32)
     duree_session_minutes: int = 480
+    # Seules les adresses de ce domaine peuvent se connecter ou demander un accès (décision du 07/12/2026)
+    domaine_email: str = "brh.ht"
 
     # Pays suivis : Haïti + comparateurs (décision du 16/11/2026)
     pays_principal: str = "HTI"

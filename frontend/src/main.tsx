@@ -7,9 +7,11 @@ import "@fontsource/ibm-plex-sans/700.css";
 import "./index.css";
 import { FournisseurAuth, useAuth } from "./auth";
 import Layout from "./components/Layout";
+import Acces from "./pages/Acces";
 import Catalogue from "./pages/Catalogue";
 import Connexions from "./pages/Connexions";
 import Dashboard from "./pages/Dashboard";
+import DemandeAcces from "./pages/DemandeAcces";
 import Depot from "./pages/Depot";
 import Login from "./pages/Login";
 import Qualite from "./pages/Qualite";
@@ -28,12 +30,14 @@ export function Application() {
   return (
     <Routes>
       <Route path="/connexion" element={<Login />} />
+      <Route path="/demande-acces" element={<DemandeAcces />} />
       <Route element={<Protege><Layout /></Protege>}>
         <Route index element={<Protege uif><Dashboard /></Protege>} />
         <Route path="connexions" element={<Protege uif><Connexions /></Protege>} />
         <Route path="qualite" element={<Protege uif><Qualite /></Protege>} />
         <Route path="catalogue" element={<Protege uif><Catalogue /></Protege>} />
         <Route path="rapports" element={<Protege uif><Rapports /></Protege>} />
+        <Route path="acces" element={<Protege uif><Acces /></Protege>} />
         <Route path="depot" element={<Depot />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,10 +1,10 @@
-// Palette et typographie de la PDIF (conformes aux maquettes)
+// Palette et typographie de la PDIF (palette « C » choisie le 07/12/2026)
 export const theme = {
   couleurs: {
-    marine: "#1a365d",
-    marineFonce: "#12284a",
-    or: "#b8860b",
-    fond: "#eef3f9",
+    marine: "#061a66",
+    marineFonce: "#04114a",
+    jaune: "#f2e600",
+    fond: "#eef0f8",
     texte: "#1b2433",
     texteDiscret: "#55627a",
     bordure: "#d5deea",

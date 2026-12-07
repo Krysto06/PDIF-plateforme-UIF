@@ -12,6 +12,8 @@ __pycache__/
 *.sqlite
 *.sqlite3
 data/
+# Exception : les listes de référence de l'application (pays, KPI, sources...) ne sont pas des données de la BRH
+!backend/app/data/
 # Node
 node_modules/
 frontend/dist/

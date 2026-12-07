@@ -16,7 +16,7 @@ type Auth = {
 const Contexte = createContext<Auth | null>(null);
 
 export function FournisseurAuth({ children }: { children: ReactNode }) {
-  const [utilisateur, setUtilisateur] = useState<Utilisateur | null>(DEMO ? VISITEUR : null);
+  const [utilisateur, setUtilisateur] = useState<Utilisateur | null>(null);
   const [pret, setPret] = useState(DEMO);
 
   useEffect(() => {
@@ -42,6 +42,11 @@ export function FournisseurAuth({ children }: { children: ReactNode }) {
   }, [deconnecter]);
 
   const connecter = async (identifiant: string, motDePasse: string) => {
+    if (DEMO) {
+      // Démonstration : pas de serveur, on entre comme visiteur en lecture seule
+      setUtilisateur(VISITEUR);
+      return VISITEUR;
+    }
     const r = await api<{ jeton: string; utilisateur: Utilisateur }>("/api/auth/connexion", {
       method: "POST",
       body: JSON.stringify({ identifiant, mot_de_passe: motDePasse }),

@@ -18,10 +18,10 @@ const AJOUTS = `
       padding:11px 24px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center;
       opacity:0;transition:opacity .4s}
     #v-legende small{display:block;font-weight:400;font-size:15px;color:#c9d6ea;margin-top:4px}
-    #v-carton{position:fixed;inset:0;z-index:100000;background:#1a365d;color:#fff;display:flex;flex-direction:column;
+    #v-carton{position:fixed;inset:0;z-index:100000;background:#061a66;color:#fff;display:flex;flex-direction:column;
       align-items:center;justify-content:center;gap:18px;font-family:'IBM Plex Sans',system-ui,sans-serif;
       text-align:center;padding:40px;transition:opacity .6s}
-    #v-carton .logo{width:84px;height:84px;border-radius:18px;background:#b8860b;color:#1a365d;display:flex;
+    #v-carton .logo{width:84px;height:84px;border-radius:18px;background:#f2e600;color:#061a66;display:flex;
       align-items:center;justify-content:center;font-weight:700;font-size:24px}
     #v-carton h1{margin:0;font-size:60px;font-weight:700;letter-spacing:.02em}
     #v-carton p{margin:0;font-size:24px;color:#c9d6ea;max-width:900px}
@@ -67,7 +67,9 @@ const AJOUTS = `
   async function defiler(total, pas = 6) { for (let i = 0; i < pas; i++) { await p.mouse.wheel(0, total / pas); await pause(220); } }
   async function menu(texte) { await cliquer(`nav a:has-text("${texte}")`); await pause(900); await p.evaluate(() => scrollTo(0, 0)); }
 
-  await p.goto(URL + '/');
+  // Depuis le 07/12/2026, la démonstration commence par la page d'entrée : on entre comme visiteur
+  await p.goto(URL + '/connexion');
+  await p.getByRole('button', { name: 'Se connecter' }).click();
   await p.waitForSelector('text=Comparaison avec les pays de référence');
   await p.evaluate(AJOUTS);
   await p.mouse.move(x, y);

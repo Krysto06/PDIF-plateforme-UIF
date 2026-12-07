@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { FournisseurAuth } from "./auth";
@@ -22,6 +22,7 @@ function simulerApi(role: "admin_uif" | "point_focal" | null) {
     if (url.includes("/api/depots/parametres")) return Response.json({ depots_ouverts: false, directions: [{ id: 1, nom: "Direction fictive" }],
       types_institution: [], institutions: [], types_donnees: [] });
     if (url.includes("/api/referentiels")) return Response.json({ departements: [], pays: [] });
+    if (url.includes("/api/public/directions")) return Response.json([{ code: "DMAE", nom: "Direction Monnaie et Analyse Économique" }]);
     return Response.json([]);
   });
 }
@@ -73,4 +74,34 @@ test("une carte KPI affiche valeur, source, année et ancienneté", () => {
   expect(screen.getByText(/FMI — Financial Access Survey \(FAS\) · ACC-01/)).toBeInTheDocument();
   expect(screen.getByText("Donnée de 2020 (6 ans)")).toBeInTheDocument();
   expect(screen.getByText(/Autre source : WB/)).toBeInTheDocument();
+});
+
+test("la page d'entrée demande l'email BRH et propose de demander un accès", async () => {
+  simulerApi(null);
+  afficher("/connexion");
+  expect(await screen.findByText("Plateforme de Données de l'Inclusion Financière")).toBeInTheDocument();
+  expect(screen.getByLabelText("Adresse email BRH")).toHaveAttribute("placeholder", "prenom.nom@brh.ht");
+  expect(screen.getByRole("link", { name: "Demander un accès" })).toHaveAttribute("href", "/demande-acces");
+});
+
+test("demande d'accès : la liste des directions propose « Autre » avec une case à remplir", async () => {
+  simulerApi(null);
+  afficher("/demande-acces");
+  const liste = await screen.findByLabelText("Direction");
+  await screen.findByRole("option", { name: "Direction Monnaie et Analyse Économique" });
+  expect(screen.queryByLabelText("Nom de votre direction")).not.toBeInTheDocument();
+  fireEvent.change(liste, { target: { value: "__autre__" } });
+  expect(screen.getByLabelText("Nom de votre direction")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Adresse email BRH"), { target: { value: "marie@gmail.com" } });
+  fireEvent.change(screen.getByLabelText("Nom et prénom"), { target: { value: "Marie Joseph" } });
+  fireEvent.click(screen.getByRole("button", { name: "Envoyer la demande" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("@brh.ht");
+});
+
+test("seule l'administratrice voit le menu Demandes d'accès", async () => {
+  sessionStorage.setItem("pdif.jeton", "jeton");
+  simulerApi("admin_uif");
+  afficher("/");
+  const nav = await screen.findByRole("navigation", { name: "Navigation principale" });
+  expect(nav).toHaveTextContent("Demandes d'accès");
 });

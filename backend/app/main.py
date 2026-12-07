@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api import admin, auth, chargements, depots, exports, kpi, sources
+from app.api import acces, admin, auth, chargements, depots, exports, kpi, sources
 from app.config import get_settings
 from app.db import engine
 
@@ -42,7 +42,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for module in (auth, kpi, sources, chargements, depots, exports, admin):
+for module in (auth, acces, kpi, sources, chargements, depots, exports, admin):
     app.include_router(module.router)
 
 

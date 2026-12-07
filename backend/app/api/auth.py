@@ -32,7 +32,7 @@ def connexion(donnees: Identifiants, session: Session = Depends(get_session)) ->
     if u is None or not u.actif or not verifier_mot_de_passe(donnees.mot_de_passe, u.mot_de_passe_hash):
         tracer(session, donnees.identifiant[:120], "connexion:échec")
         session.commit()
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Identifiant ou mot de passe incorrect.")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Adresse email ou mot de passe incorrect.")
     tracer(session, u.identifiant, "connexion")
     session.commit()
     return {"jeton": creer_jeton(u.identifiant, u.role.code), "utilisateur": profil(u)}

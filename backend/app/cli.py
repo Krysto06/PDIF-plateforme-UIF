@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
     i = sous.add_parser("init", help="Charger les référentiels et écrire les modèles Excel")
     i.add_argument("--forcer", action="store_true")
     u = sous.add_parser("creer-utilisateur", help="Créer un compte")
-    u.add_argument("identifiant")
+    u.add_argument("identifiant", help="Adresse email de la BRH, ex. prenom.nom@brh.ht")
     u.add_argument("nom")
     u.add_argument("role", choices=["admin_uif", "cadre_uif", "point_focal"])
     u.add_argument("--direction", help="Code de la direction (point focal)")

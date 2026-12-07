@@ -12,7 +12,8 @@ donnée de client.
 
 **periode** — `annee`, `trimestre` (1–4, vide si annuelle), `type` (annuelle | trimestrielle). Unique sur (année, trimestre). Créée automatiquement au chargement.
 
-**direction** — directions de la BRH (noms à confirmer). `code` (unique), `nom`, `actif`.
+**direction** — directions, unités et entités de la BRH (24 lignes chargées depuis `app/data/directions.csv`, noms repris
+de brh.ht le 07/12/2026). `code` (unique, code interne à la PDIF), `nom`, `actif`. L'UIF n'y figure pas : ses agents ont l'espace UIF.
 
 **type_institution** — `code` (BANQUE, COOP, IMF, MOBILE, GARANTIE), `libelle`.
 
@@ -64,8 +65,12 @@ attente de validation, vidé après chargement), `decision_par`, `decision_le`, 
 
 **role** — admin_uif (administratrice UIF), cadre_uif (lecture), point_focal (dépôt).
 
-**utilisateur** — `identifiant` (unique, minuscules), `nom`, `mot_de_passe_hash` (PBKDF2-SHA256, 390 000 itérations ;
+**utilisateur** — `identifiant` (unique, minuscules : **l'adresse email de la BRH**), `nom`, `mot_de_passe_hash` (PBKDF2-SHA256, 390 000 itérations ;
 jamais le mot de passe en clair), `role_id`, `direction_id` (point focal), `actif`, `cree_le`.
+
+**demande_acces** — demande d'un agent d'une autre direction. `nom`, `email` (@brh.ht), `direction_id` ou
+`direction_autre` (texte libre si « Autre »), `statut` (en attente / acceptée / refusée), `cree_le`, `traitee_par`,
+`traitee_le`, `commentaire` (motif du refus).
 
 **journal** — `horodatage`, `utilisateur`, `action` (connexion, chargement, validation:accepter, kpi:modification…), `objet`, `detail`.
 

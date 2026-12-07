@@ -246,6 +246,24 @@ class Utilisateur(Base):
     direction: Mapped[Direction | None] = relationship()
 
 
+class DemandeAcces(Base):
+    """Demande d'accès d'un agent d'une autre direction, validée ou refusée par l'administratrice de l'UIF."""
+
+    __tablename__ = "demande_acces"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    nom: Mapped[str] = mapped_column(String(200))
+    email: Mapped[str] = mapped_column(String(120), index=True)
+    direction_id: Mapped[int | None] = mapped_column(ForeignKey("direction.id"))
+    direction_autre: Mapped[str | None] = mapped_column(String(200))  # si la direction n'est pas dans la liste
+    statut: Mapped[str] = mapped_column(String(15), default="en attente")  # en attente | acceptée | refusée
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=maintenant)
+    traitee_par: Mapped[str | None] = mapped_column(String(120))
+    traitee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    commentaire: Mapped[str | None] = mapped_column(Text)
+
+    direction: Mapped[Direction | None] = relationship()
+
+
 class Journal(Base):
     __tablename__ = "journal"
     id: Mapped[int] = mapped_column(primary_key=True)

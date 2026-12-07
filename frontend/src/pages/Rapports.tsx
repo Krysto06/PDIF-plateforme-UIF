@@ -44,7 +44,7 @@ export default function Rapports() {
           <div className="flex flex-wrap gap-2">
             {kpis.filter((k) => k.est_kpi).map((k) => (
               <label key={k.code} title={k.libelle} className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm ${choixKpi.includes(k.code) ? "border-marine bg-fond" : "border-bordure"}`}>
-                <input type="checkbox" className="h-4 w-4 accent-[#1a365d]" checked={choixKpi.includes(k.code)} onChange={() => basculer(choixKpi, setChoixKpi, k.code)} />
+                <input type="checkbox" className="h-4 w-4 accent-marine" checked={choixKpi.includes(k.code)} onChange={() => basculer(choixKpi, setChoixKpi, k.code)} />
                 {k.code}
               </label>
             ))}
@@ -55,7 +55,7 @@ export default function Rapports() {
           <div className="flex flex-wrap gap-2">
             {pays.map((p) => (
               <label key={p.code} className={`flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-3 text-sm ${choixPays.includes(p.code) ? "border-marine bg-fond" : "border-bordure"}`}>
-                <input type="checkbox" className="h-4 w-4 accent-[#1a365d]" checked={choixPays.includes(p.code)} onChange={() => basculer(choixPays, setChoixPays, p.code)} />
+                <input type="checkbox" className="h-4 w-4 accent-marine" checked={choixPays.includes(p.code)} onChange={() => basculer(choixPays, setChoixPays, p.code)} />
                 {p.nom}
               </label>
             ))}
@@ -67,7 +67,7 @@ export default function Rapports() {
           <label className="flex flex-col gap-1 text-xs font-semibold text-discret">À l'année
             <input className="champ w-28 font-normal" inputMode="numeric" value={fin} onChange={(e) => setFin(e.target.value)} placeholder="2025" /></label>
           <label className="flex min-h-[44px] items-center gap-2 text-sm">
-            <input type="checkbox" className="h-4 w-4 accent-[#1a365d]" checked={auxiliaires} onChange={(e) => setAuxiliaires(e.target.checked)} />
+            <input type="checkbox" className="h-4 w-4 accent-marine" checked={auxiliaires} onChange={(e) => setAuxiliaires(e.target.checked)} />
             Inclure les séries auxiliaires (population, emprunteurs)
           </label>
         </div>

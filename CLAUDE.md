@@ -207,11 +207,14 @@ Un échec bloque le chargement. Une alerte demande une validation humaine (accep
 ## 10. Écrans (voir les maquettes)
 
 Le design suit les maquettes :
-- palette bleu marine `#1a365d`, or `#b8860b`, fond `#eef3f9`, texte `#1b2433` ;
+- palette « C » choisie par Krystofia le 07/12/2026 : bleu marine profond `#061a66`, jaune citron `#f2e600`, fond `#eef0f8`,
+  texte `#1b2433` (le jaune sert de fond ou de trait, jamais de texte sur fond clair) ;
 - police IBM Plex Sans ;
 - **menu latéral bleu marine sur toute la hauteur**, qui passe au-dessus du contenu sur téléphone.
 
-0. **Connexion** : page séparée. L'espace (UIF ou direction) dépend du rôle.
+0. **Connexion** : page séparée, une seule colonne verticale (pas de panneau bleu). Connexion par **adresse email
+   `@brh.ht`**. Lien « Demander un accès » pour les autres directions ; l'administratrice valide chaque demande.
+   L'espace (UIF ou direction) dépend du rôle. Pas de dépôt sans compte (traçabilité, règle n° 6).
 1. **Tableau de bord** :
    - cartes KPI avec la valeur, la source, l'année et un badge d'ancienneté ;
    - évolution dans le temps ;

@@ -4,6 +4,7 @@ import { DEMO } from "../api";
 import { useAuth } from "../auth";
 import {
   IconeCatalogue, IconeConnexion, IconeBouclier, IconeDepot, IconeFermer, IconeRapport, IconeSortie, IconeTableau,
+  IconeUtilisateurs,
 } from "./Icones";
 
 type Lien = { vers: string; libelle: string; icone: ReactElement };
@@ -16,6 +17,7 @@ const LIENS_UIF: Lien[] = [
   { vers: "/catalogue", libelle: "Catalogue des données", icone: <IconeCatalogue /> },
   { vers: "/rapports", libelle: "Rapports et exports", icone: <IconeRapport /> },
 ];
+const LIEN_ACCES: Lien = { vers: "/acces", libelle: "Demandes d'accès", icone: <IconeUtilisateurs /> };
 const LIENS_DIRECTION: Lien[] = [{ vers: "/depot", libelle: "Dépôt de données", icone: <IconeDepot /> }];
 
 function initiales(nom: string) {
@@ -25,7 +27,8 @@ function initiales(nom: string) {
 export default function Sidebar({ ouvert, fermer }: { ouvert: boolean; fermer: () => void }) {
   const { utilisateur, deconnecter } = useAuth();
   if (!utilisateur) return null;
-  const liens = utilisateur.espace === "uif" ? LIENS_UIF : LIENS_DIRECTION;
+  const liens = utilisateur.espace !== "uif" ? LIENS_DIRECTION
+    : utilisateur.role === "admin_uif" || DEMO ? [...LIENS_UIF, LIEN_ACCES] : LIENS_UIF;
 
   return (
     <>
@@ -39,7 +42,7 @@ export default function Sidebar({ ouvert, fermer }: { ouvert: boolean; fermer: (
         <div className="flex flex-col gap-3.5 px-1.5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-or text-sm font-bold text-marine">{DEMO ? "PDIF" : "BRH"}</div>
+              <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-jaune text-sm font-bold text-marine">{DEMO ? "PDIF" : "BRH"}</div>
               <span className="text-xs leading-snug text-menu">
                 {DEMO ? <>Prototype de démonstration<br />non officiel</> : <>Banque de la République d'Haïti<br />Unité d'Inclusion Financière</>}
               </span>
@@ -50,12 +53,12 @@ export default function Sidebar({ ouvert, fermer }: { ouvert: boolean; fermer: (
           </div>
           <div className="flex flex-col gap-0.5">
             <span className="text-[26px] font-bold tracking-wide">PDIF</span>
-            <span className="text-[13px] text-menu">Plateforme de données de l'inclusion financière</span>
+            <span className="text-[13px] text-menu">Plateforme de Données de l'Inclusion Financière</span>
           </div>
         </div>
 
         <nav aria-label="Navigation principale" className="flex flex-col gap-1">
-          <span className="px-3.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9fb4d3]">
+          <span className="px-3.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#a9b8e6]">
             {utilisateur.espace === "uif" ? "Espace UIF" : "Espace direction"}
           </span>
           {liens.map((l) => (
@@ -82,7 +85,7 @@ export default function Sidebar({ ouvert, fermer }: { ouvert: boolean; fermer: (
             <span className="truncate text-sm font-semibold">{utilisateur.nom}</span>
             <span className="truncate text-xs text-menu">{utilisateur.direction?.nom ?? utilisateur.role_libelle}</span>
           </div>
-          {!DEMO && <button type="button" onClick={deconnecter} aria-label="Se déconnecter" className="flex h-11 w-11 flex-none items-center justify-center rounded-lg text-menu-lien hover:bg-marine-clair">
+          {<button type="button" onClick={deconnecter} aria-label="Se déconnecter" className="flex h-11 w-11 flex-none items-center justify-center rounded-lg text-menu-lien hover:bg-marine-clair">
             <IconeSortie />
           </button>}
         </div>

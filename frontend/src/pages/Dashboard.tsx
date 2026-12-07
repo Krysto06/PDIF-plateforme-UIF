@@ -85,7 +85,7 @@ export default function Dashboard() {
           <Filtre libelle="Département" valeur={departement} onChange={setDepartement}
             options={[["", "Tout le pays"], ...departements.map((d): [string, string] => [d.code, d.nom])]} />
           <Filtre libelle="Sexe" valeur={sexe} onChange={setSexe} options={[["Total", "Tous"], ["F", "Femmes"], ["H", "Hommes"]]} />
-          <Bouton variante="or" onClick={() => telecharger("/api/exports/observations?format=xlsx", "pdif.xlsx")}>Exporter</Bouton>
+          <Bouton variante="jaune" onClick={() => telecharger("/api/exports/observations?format=xlsx", "pdif.xlsx")}>Exporter</Bouton>
         </div>
       </EnTete>
 
@@ -118,7 +118,7 @@ export default function Dashboard() {
                   <XAxis dataKey="annee" tickLine={false} axisLine={{ stroke: theme.couleurs.bordureChamp }} tick={{ fontSize: 12, fill: theme.couleurs.texteDiscret }} />
                   <YAxis tickLine={false} axisLine={false} width={48} tick={{ fontSize: 12, fill: theme.couleurs.texteDiscret }}
                     tickFormatter={(v) => nombre(v)} />
-                  <Tooltip cursor={{ fill: "#eef3f9" }} formatter={(v) => [nombre(Number(v), serie?.unite), "Valeur"]}
+                  <Tooltip cursor={{ fill: "#eef0f8" }} formatter={(v) => [nombre(Number(v), serie?.unite), "Valeur"]}
                     labelFormatter={(a) => `Année ${a}`} />
                   <Bar dataKey="valeur" radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false}
                     label={{ position: "top", fontSize: 11, fill: theme.couleurs.texteDiscret, formatter: (v: unknown) => nombre(Number(v)) }}>
@@ -145,7 +145,7 @@ export default function Dashboard() {
                     </div>
                     <div className="h-3.5 rounded-[7px] bg-fond">
                       <div className="h-3.5 rounded-[7px]" style={{ width: `${Math.max(2, (p.valeur / maxComparaison) * 100)}%`,
-                        background: p.principal ? theme.couleurs.or : p.agregat
+                        background: p.principal ? theme.couleurs.marine : p.agregat
                           ? `repeating-linear-gradient(45deg, ${theme.couleurs.marine} 0 4px, ${theme.couleurs.contexte} 4px 8px)`
                           : theme.couleurs.contexte }} />
                     </div>

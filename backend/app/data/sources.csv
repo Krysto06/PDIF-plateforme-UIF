@@ -1,0 +1,6 @@
+code;nom;mode;url;calendrier_cron;delai_alerte_jours
+WB;Banque mondiale (WDI, Global Findex);api;https://api.worldbank.org/v2;0 3 1 * *;45
+FMI;FMI — Financial Access Survey (FAS);api;https://api.imf.org/external/sdmx/3.0;0 4 1 * *;45
+IHSI;Institut Haïtien de Statistique et d'Informatique;fichier;;;400
+UIF;Unité d'Inclusion Financière (formulaires);formulaire;;;400
+DIR;Directions de la BRH (dépôts);depot;;;120

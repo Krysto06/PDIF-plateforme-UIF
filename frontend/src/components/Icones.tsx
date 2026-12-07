@@ -35,3 +35,12 @@ export const IconeFermer = ({ taille = 22 }: P) => (
 export const IconeAttention = ({ taille = 20 }: P) => (
   <svg {...base(taille)}><path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" /></svg>
 );
+export const IconeMail = ({ taille = 18 }: P) => (
+  <svg {...base(taille)}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+);
+export const IconeCadenas = ({ taille = 18 }: P) => (
+  <svg {...base(taille)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+);
+export const IconeUtilisateurs = ({ taille = 18 }: P) => (
+  <svg {...base(taille)}><circle cx="9" cy="8" r="3.5" /><path d="M3 20a6 6 0 0 1 12 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14a6 6 0 0 1 3 6" /></svg>
+);

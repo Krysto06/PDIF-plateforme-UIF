@@ -122,7 +122,7 @@ export default function Depot() {
               <textarea className="champ min-h-[72px] font-normal" value={commentaire} onChange={(e) => setCommentaire(e.target.value)} />
             </Champ>
             <label className="flex min-h-[44px] items-start gap-3 text-sm">
-              <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-[#1a365d]" checked={certifie} onChange={(e) => setCertifie(e.target.checked)} />
+              <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-marine" checked={certifie} onChange={(e) => setCertifie(e.target.checked)} />
               <span>Je certifie que ce fichier contient uniquement des <strong>données agrégées</strong> : aucun nom, NIF, numéro de compte ou téléphone de client.</span>
             </label>
             <div><Bouton type="submit" disabled={!pret || envoi || !p?.depots_ouverts}>{envoi ? "Envoi et contrôle…" : "Déposer et lancer les contrôles"}</Bouton></div>

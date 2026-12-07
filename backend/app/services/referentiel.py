@@ -9,7 +9,7 @@ import pandas as pd
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Departement, Indicateur, Pays, Role, SerieSource, Source, TypeInstitution
+from app.models import Departement, Direction, Indicateur, Pays, Role, SerieSource, Source, TypeInstitution
 from app.services.journal import tracer
 
 DOSSIER = Path(__file__).resolve().parent.parent / "data"
@@ -52,6 +52,7 @@ def charger_referentiel(session: Session, forcer: bool = False, auteur: str = "s
         "roles": _upsert(session, Role, "code", [{"code": c, "libelle": l} for c, l in ROLES.items()], forcer),
         "pays": _upsert(session, Pays, "code_iso3", lire_csv("pays.csv"), forcer),
         "departements": _upsert(session, Departement, "code", lire_csv("departements.csv"), forcer),
+        "directions": _upsert(session, Direction, "code", lire_csv("directions.csv"), forcer),
         "types_institution": _upsert(session, TypeInstitution, "code", lire_csv("types_institution.csv"), forcer),
         "sources": _upsert(session, Source, "code", lire_csv("sources.csv"), forcer,
                            {"delai_alerte_jours": lambda v: int(v) if v else None}),
