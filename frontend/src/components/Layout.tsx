@@ -19,8 +19,8 @@ export default function Layout() {
         </header>
         {DEMO && (
           <div role="note" className="border-b border-[#e8dc4a] bg-[#fdfbe0] px-4 py-2.5 text-[13px] text-[#5c5200] sm:px-6 lg:px-10">
-            <strong>Prototype de démonstration non officiel</strong> — lecture seule, données publiques du FMI et de la
-            Banque mondiale figées. Les actions (mises à jour, validation, dépôt) demandent la version installée sur un serveur.
+            <strong>Prototype de démonstration non officiel</strong> — lecture seule, données publiques du FMI, de la
+            Banque mondiale et des rapports statistiques de la BRH, figées. Les actions (mises à jour, validation, dépôt) demandent la version installée sur un serveur.
           </div>
         )}
         <div className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">

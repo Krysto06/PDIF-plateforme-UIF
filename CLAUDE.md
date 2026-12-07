@@ -149,6 +149,14 @@ Une nouvelle valeur pour une même clé n'écrase jamais l'ancienne : l'historiq
 | CON-01 | Plaintes reçues et traitées dans les délais | Données BRH (phase 3) |
 | VER-01 | Part du crédit vert dans le portefeuille | Pilote finance verte (phase 3) |
 
+**Mise à jour du 07/12/2026 (décisions de Krystofia)** : les KPI sont rangés en **10 thèmes** (Accès ; Usage des
+comptes et du crédit ; Paiements numériques ; Profondeur financière ; Inclusion financière des femmes ; MPME ;
+Éducation financière (PNEF) ; Protection des consommateurs ; Finance verte ; Caisses populaires et microfinance) et
+le référentiel compte **32 KPI** : ajouts USA-05 et USA-06 (BRH, rapports statistiques), MPM-03 et MPM-04 (fonds de
+garantie, saisie manuelle), EF-04 (sessions), VER-02 (MPME en transition verte), CP-01 à CP-05 (caisses populaires),
+IMF-01 et IMF-02 ; MPM-02 vient de FinScope MPME ; VER-01 porte sur le portefeuille de crédit des banques commerciales.
+La liste à jour est dans `docs/kpi.md` (générée depuis `backend/app/data/indicateurs.csv`).
+
 Ce référentiel est provisoire : il sera validé avec le cadre de l'UIF chargé des KPI. Le code doit donc permettre d'ajouter, de renommer ou de retirer un KPI sans toucher au code des connecteurs (le référentiel est une table, pas du code en dur).
 
 ---

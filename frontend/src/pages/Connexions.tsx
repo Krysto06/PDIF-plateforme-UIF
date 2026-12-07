@@ -12,6 +12,7 @@ const DESCRIPTIONS: Record<string, string> = {
   WB: "API Indicators v2, sans clé. WDI et Global Findex.",
   FMI: "API SDMX 3.0, jeu de données IMF.STA:FAS.",
   IHSI: "Pas d'API publique : import de fichiers Excel ou CSV.",
+  BRH: "Rapports statistiques trimestriels des banques, lus sur le site WordPress de la BRH.",
 };
 
 export default function Connexions() {
@@ -41,7 +42,7 @@ export default function Connexions() {
   }, [enCours, recharger]);
 
   const source = sources.find((s) => s.code === choisie);
-  const estApi = choisie === "WB" || choisie === "FMI";
+  const estApi = choisie === "WB" || choisie === "FMI" || choisie === "BRH";
 
   const tester = async () => {
     setOccupe(true); setTest(null);
@@ -80,8 +81,8 @@ export default function Connexions() {
       <EnTete titre="Sources et connexions" sousTitre="État de chaque source, test de connexion, mise à jour et historique" />
       {message && <Bandeau ton={message.ton}>{message.texte}</Bandeau>}
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {["FMI", "WB", "IHSI"].map((code) => {
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {["FMI", "WB", "BRH", "IHSI"].map((code) => {
           const s = sources.find((x) => x.code === code);
           return (
             <button key={code} type="button" onClick={() => setChoisie(code)} aria-pressed={choisie === code}

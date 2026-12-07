@@ -4,3 +4,4 @@ FMI;FMI — Financial Access Survey (FAS);api;https://api.imf.org/external/sdmx/
 IHSI;Institut Haïtien de Statistique et d'Informatique;fichier;;;400
 UIF;Unité d'Inclusion Financière (formulaires);formulaire;;;400
 DIR;Directions de la BRH (dépôts);depot;;;120
+BRH;BRH — Rapports statistiques trimestriels (Direction de la Supervision);api;https://www.brh.ht/rapports-statistiques-2/;0 6 15 * *;150

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api, DEMO, telecharger, type Carte } from "../api";
@@ -168,8 +168,12 @@ export default function Dashboard() {
               </tr>
             </thead>
             <tbody>
-              {cartes.map((c) => (
-                <tr key={c.code} className="border-b border-fond">
+              {cartes.map((c, i) => (
+                <Fragment key={c.code}>
+                {c.dimension !== cartes[i - 1]?.dimension && (
+                  <tr><th colSpan={5} scope="colgroup" className="bg-fond px-3 py-2 text-left text-[13px] font-semibold text-marine">{c.dimension}</th></tr>
+                )}
+                <tr className="border-b border-fond">
                   <td className="px-3 py-2.5 font-semibold">
                     <button type="button" onClick={() => setChoix(c.code)} className="min-h-[32px] font-semibold text-marine underline-offset-2 hover:underline">{c.code}</button>
                   </td>
@@ -179,6 +183,7 @@ export default function Dashboard() {
                   <td className="px-3 py-2.5"><StatusBadge texte={c.valeur === null ? `À collecter${c.phase > 1 ? ` (phase ${c.phase})` : ""}` : c.anciennete.libelle}
                     ton={c.valeur === null ? "info" : tonDe(c.anciennete.code)} /></td>
                 </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>

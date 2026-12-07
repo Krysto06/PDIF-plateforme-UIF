@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.connectors.base import ConnecteurAPI, ErreurSource
+from app.connectors.brh import ConnecteurBRH
 from app.connectors.imf import ConnecteurFMI
 from app.connectors.worldbank import ConnecteurBanqueMondiale
 from app.models import Chargement, Observation, Source
@@ -15,7 +16,7 @@ from app.services.journal import tracer
 
 log = logging.getLogger("pdif.maj")
 
-CONNECTEURS_API = {"WB": ConnecteurBanqueMondiale, "FMI": ConnecteurFMI}
+CONNECTEURS_API = {"WB": ConnecteurBanqueMondiale, "FMI": ConnecteurFMI, "BRH": ConnecteurBRH}
 
 
 def connecteur_api(code: str, session: Session, client: httpx.Client | None = None) -> ConnecteurAPI:

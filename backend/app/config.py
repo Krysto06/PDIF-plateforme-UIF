@@ -30,6 +30,9 @@ class Settings(BaseSettings):
     # API publiques (adresses vérifiées le 16/11/2026, voir docs/sources.md)
     wb_base_url: str = "https://api.worldbank.org/v2"
     imf_base_url: str = "https://api.imf.org/external/sdmx/3.0"
+    # Site de la BRH (interface WordPress publique, vérifiée le 07/12/2026)
+    brh_base_url: str = "https://www.brh.ht"
+    brh_page_rapports: str = "rapports-statistiques-2"
     imf_agence: str = "IMF.STA"
     imf_jeu_fas: str = "FAS"
     http_timeout_secondes: float = 25.0

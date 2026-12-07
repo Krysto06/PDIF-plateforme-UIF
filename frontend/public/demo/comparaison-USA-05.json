@@ -1,0 +1,1 @@
+{"code": "USA-05", "libelle": "Comptes de dépôts dans les banques commerciales", "unite": "nombre", "source": "BRH", "sources_disponibles": ["BRH"], "annee": 2026, "pays": [{"pays": "HTI", "nom": "Haïti", "annee": 2026, "valeur": 2922242.0, "principal": true, "agregat": false}]}

@@ -61,6 +61,37 @@ Code de série enregistré = `INDICATOR.SECTOR.COUNTERPARTY_SECTOR.SEX.TYPE_OF_T
 car le total compte les emprunteurs de sexe non déclaré. AUX-EMP n'est donc pas soumis à la règle F + H = Total,
 et GEN-02 se calcule parmi les emprunteurs de sexe connu : `100 × F / (F + H)`.
 
+## BRH — rapports statistiques trimestriels (site WordPress public)
+
+La BRH n'a pas d'API de données. Ses fichiers sont publiés sur son site WordPress, dont l'interface publique a été
+vérifiée le **07/12/2026** :
+- `https://www.brh.ht/wp-json/wp/v2/pages?slug=rapports-statistiques-2` : contenu de la page « Rapports statistiques »
+  et liens vers **104 fichiers Excel** (2000 → 3e trimestre 2026). Les noms varient (`rap-stats-trim-1-26_-V2.xlsx`,
+  `Trim-3-2026_-provisoire.xlsx`, `rapstat-trim-4-2025.xlsx`, `trim_1_2022.xlsx`) : le connecteur lit le trimestre dans
+  le nom et prend le plus récent (exercice fiscal octobre-septembre de la BRH).
+- `https://www.brh.ht/wp-json/wp/v2/media?search=…` : liste des fichiers mis en ligne (utile pour chercher un document).
+
+| Code de série (interne) | Feuille du rapport | KPI | Vérifié le |
+| --- | --- | --- | --- |
+| `rap-stats:nbre de cptes de dépôts:TOTAL` | « NOMBRE DE COMPTES DE DÉPÔTS PAR BANQUE », ligne et colonne TOTAL, un bloc par date d'arrêté | USA-05 | 2026-12-07 |
+| `rap-stats:nbre de prêts:TOTAL` | « EVOLUTION DU NOMBRE DE PRÊTS PAR BANQUE », colonne TOTAL, une ligne par trimestre depuis déc. 2014 | USA-06 | 2026-12-07 |
+
+Périodes enregistrées : trimestre **civil** de la date d'arrêté (31 mars = T1 … 31 décembre = T4).
+Premier chargement (fichier T3 2026 provisoire) : 52 valeurs ; au 30 juin 2026, 2 922 242 comptes de dépôts et
+41 215 prêts. Les fichiers « provisoires » peuvent être révisés : un nouveau chargement crée une nouvelle version.
+Données publiées sur brh.ht : publiques, donc admises dans le mode démonstration.
+
+**Autres sources de la BRH repérées le 07/12/2026 (pas de connecteur)**
+- Caisses populaires : liste des caisses agréées (février 2026 : 62 caisses, 111 points de service),
+  `https://www.brh.ht/wp-content/uploads/2018/08/liste_caisses.pdf` ; statistiques du secteur au 30/09/2024 dans la
+  *Revue RDCCF*, spéciale coopérative, juillet 2025 (sociétaires, dépôts, crédit, parts par département).
+  **Incohérence à faire confirmer par la DIGCP** : part des femmes 36,69 % (tableau) ou 39,69 % (texte), parts du
+  tableau totalisant 94 % ; points de service 74 (revue) contre 111 (liste). Ces valeurs ne sont **pas** saisies tant
+  que ce n'est pas confirmé (décision de Krystofia du 07/12/2026). Elles passeront par l'onglet « Saisie de données ».
+- IMF : listes seulement (sociétés de microfinance, entreprises de microcrédit), pas de statistiques publiées.
+- « Cartographie des points de services financiers » : page avec une image et un lien Tableau vide (`#`) ; aucun
+  fichier de données exploitable.
+
 ## Valeurs de contrôle (fiche, section 8.5) — retrouvées le 16/11/2026
 
 | Indicateur | Année | Source | Fiche | Valeur chargée | Écart |

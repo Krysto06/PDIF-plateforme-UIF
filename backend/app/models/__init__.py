@@ -304,6 +304,30 @@ class Activite(Base):
         return self.participants_f + self.participants_h
 
 
+class SaisieDonnee(Base):
+    """Valeur d'un KPI saisie à la main par l'UIF (fonds de garantie, FinScope, caisses populaires...), avec la
+    référence du document d'où elle vient. Chargée seulement après validation par l'administratrice."""
+
+    __tablename__ = "saisie_donnee"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    indicateur_code: Mapped[str] = mapped_column(String(20))
+    annee: Mapped[int] = mapped_column(Integer)
+    trimestre: Mapped[int | None] = mapped_column(Integer)
+    departement_code: Mapped[str | None] = mapped_column(String(10))
+    sexe: Mapped[str] = mapped_column(String(5), default="Total")
+    valeur: Mapped[float] = mapped_column(Float)
+    source_code: Mapped[str] = mapped_column(String(20))  # UIF ou BRH
+    reference: Mapped[str] = mapped_column(String(300))  # document, page, date (ex. « Revue RDCCF juil. 2025, p. 33 »)
+    commentaire: Mapped[str | None] = mapped_column(Text)
+    statut: Mapped[str] = mapped_column(String(15), default="à valider")  # à valider | validée | renvoyée
+    auteur: Mapped[str] = mapped_column(String(120))
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=maintenant)
+    validee_par: Mapped[str | None] = mapped_column(String(120))
+    validee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    motif_renvoi: Mapped[str | None] = mapped_column(Text)
+    chargement_id: Mapped[int | None] = mapped_column(ForeignKey("chargement.id"))
+
+
 class Journal(Base):
     __tablename__ = "journal"
     id: Mapped[int] = mapped_column(primary_key=True)

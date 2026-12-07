@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("role", choices=["admin_uif", "cadre_uif", "point_focal"])
     u.add_argument("--direction", help="Code de la direction (point focal)")
     m = sous.add_parser("maj", help="Mettre à jour une source API")
-    m.add_argument("source", choices=["WB", "FMI"])
+    m.add_argument("source", choices=["WB", "FMI", "BRH"])
     f = sous.add_parser("importer-ihsi", help="Importer un fichier de population de l'IHSI")
     f.add_argument("fichier")
     sous.add_parser("chargements", help="Lister les derniers chargements")

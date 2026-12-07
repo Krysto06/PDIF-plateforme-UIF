@@ -20,7 +20,7 @@ def test_tableau_de_bord_affiche_valeur_source_et_annee(client, comptes, donnees
     assert acc["source"] == "FMI" and acc["annee"] >= 2020 and acc["valeur"] > 0
     assert acc["anciennete"]["libelle"].startswith("Donnée de")
     assert cartes["EF-02"]["valeur"] is None and cartes["EF-02"]["anciennete"]["code"] == "a_collecter"
-    assert len(cartes) == 20
+    assert len(cartes) == 32
 
 
 def test_tableau_de_bord_filtre_par_annee(client, comptes, donnees):

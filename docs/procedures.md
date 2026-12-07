@@ -27,6 +27,21 @@ Voir la section « Lancement » du `README.md`.
 3. Une activité validée ne se modifie plus. Les rapports PDF sont rangés dans le dossier `DOSSIER_FICHIERS` (à
    sauvegarder avec la base sur le serveur de la BRH).
 
+### Saisir une donnée à la main (fonds de garantie, FinScope, caisses populaires)
+
+1. **Activités de l'UIF** → onglet **Saisie de données**. Choisir le KPI (seuls les KPI sans connecteur ni formule
+   sont proposés), l'année, éventuellement le trimestre, le département et le sexe, la valeur, la source (UIF ou BRH)
+   et **la référence du document** (titre, page, date) : elle est obligatoire.
+2. L'administratrice clique sur **Valider** : la valeur passe les contrôles qualité (par exemple, un pourcentage
+   au-delà de 100 est refusé) puis est chargée. Ou elle la **renvoie** avec un motif.
+
+### Mettre à jour les données de la BRH
+
+`python -m app.cli maj BRH`, ou « Lancer une mise à jour » sur la carte BRH de l'écran Sources et connexions.
+Le connecteur prend le rapport statistique du trimestre le plus récent publié sur brh.ht. Si la BRH change la
+présentation du fichier, la mise à jour s'arrête avec un message (« feuille absente », « aucune valeur lue ») :
+ouvrir le fichier, repérer le changement, adapter `backend/app/connectors/brh.py`.
+
 ### Traiter une demande d'accès (agents des autres directions)
 
 1. L'agent clique sur « Demander un accès » sous le formulaire de connexion et indique son nom, son email `@brh.ht`

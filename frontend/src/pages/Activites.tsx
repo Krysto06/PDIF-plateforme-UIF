@@ -4,6 +4,7 @@ import { useAuth } from "../auth";
 import { nombre } from "../format";
 import { Bandeau, Bouton, EnTete, Section } from "../components/Layout";
 import StatusBadge from "../components/StatusBadge";
+import Saisies from "./Saisies";
 
 type Code = { code: string; libelle: string };
 type Parametres = { types: Code[]; publics: Code[]; departements: { code: string; nom: string }[] };
@@ -41,8 +42,26 @@ function dateCourte(iso: string) {
   return new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" });
 }
 
-// Rubrique « Activités de l'UIF » : saisie après chaque activité, validation par l'administratrice
+// Rubrique « Activités de l'UIF » : deux onglets, les activités et la saisie manuelle de données
 export default function Activites() {
+  const [onglet, setOnglet] = useState<"activites" | "saisies">("activites");
+  return (
+    <>
+      <EnTete titre="Activités de l'UIF" sousTitre="Résultats des activités (EF-01, EF-02, EF-04) et données saisies à la main, validés par l'administratrice." />
+      <div role="tablist" aria-label="Activités de l'UIF" className="flex flex-wrap gap-2">
+        {([["activites", "Activités"], ["saisies", "Saisie de données"]] as const).map(([code, libelle]) => (
+          <button key={code} type="button" role="tab" aria-selected={onglet === code} onClick={() => setOnglet(code)}
+            className={`min-h-[44px] rounded-lg px-4 text-sm font-semibold ${onglet === code ? "bg-marine text-white" : "border border-champ bg-white text-marine hover:border-marine"}`}>
+            {libelle}
+          </button>
+        ))}
+      </div>
+      {onglet === "activites" ? <ListeActivites /> : <Saisies />}
+    </>
+  );
+}
+
+function ListeActivites() {
   const { utilisateur } = useAuth();
   const admin = utilisateur?.role === "admin_uif";
   const [p, setP] = useState<Parametres | null>(null);
@@ -139,7 +158,6 @@ export default function Activites() {
 
   return (
     <>
-      <EnTete titre="Activités de l'UIF" sousTitre="Saisir les résultats d'une activité. Après validation, ils alimentent EF-01, EF-02 et EF-04." />
       {message && <Bandeau ton={message.ton}>{message.texte}</Bandeau>}
 
       {resume && (

@@ -1,4 +1,4 @@
-"""Étapes 2 et 3 : tables créées, 20 KPI en base (19 initiaux + EF-04 ajouté le 07/12/2026), modifiables sans toucher au code."""
+"""Étapes 2 et 3 : tables créées, 32 KPI en base (19 initiaux + 13 ajoutés le 07/12/2026), modifiables sans toucher au code."""
 from sqlalchemy import func, inspect, select
 
 from app.db import engine
@@ -15,7 +15,7 @@ def test_toutes_les_tables_existent(session):
 
 def test_les_19_kpi_sont_en_base(session):
     kpi = session.scalars(select(Indicateur.code).where(Indicateur.est_kpi)).all()
-    assert len(kpi) == 20
+    assert len(kpi) == 32
     assert {"ACC-01", "USA-04", "GEN-02", "VER-01"} <= set(kpi)
 
 
@@ -23,8 +23,8 @@ def test_relancer_le_chargement_ne_cree_pas_de_doublon(session):
     from app.services.referentiel import charger_referentiel
 
     charger_referentiel(session)
-    assert session.scalar(select(func.count()).select_from(Indicateur)) == 23
-    assert session.scalar(select(func.count()).select_from(SerieSource)) == 18
+    assert session.scalar(select(func.count()).select_from(Indicateur)) == 35
+    assert session.scalar(select(func.count()).select_from(SerieSource)) == 20
 
 
 def test_kpi_modifiable_sans_code(client, comptes):

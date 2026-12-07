@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { api, type Kpi } from "../api";
 import { useAuth } from "../auth";
 import { nombre } from "../format";
@@ -37,7 +37,7 @@ export default function Catalogue() {
       <EnTete titre="Catalogue des données" sousTitre="Référentiel des KPI, séries suivies chez chaque source et couverture de l'entrepôt">
         <label className="flex flex-col gap-1 text-xs font-semibold text-discret">
           Rechercher
-          <input className="champ font-normal" value={filtre} onChange={(e) => setFiltre(e.target.value)} placeholder="Code, libellé, dimension" />
+          <input className="champ font-normal" value={filtre} onChange={(e) => setFiltre(e.target.value)} placeholder="Code, libellé, thème" />
         </label>
       </EnTete>
       {message && <Bandeau ton={message.ton}>{message.texte}</Bandeau>}
@@ -52,7 +52,7 @@ export default function Catalogue() {
                 onChange={(e) => setEdition({ ...edition, seuil_variation_pct: Number(e.target.value) })} /></label>
             <label className="flex flex-col gap-1 text-xs font-semibold text-discret">Source affichée en priorité
               <select className="champ font-normal" value={edition.source_preferee} onChange={(e) => setEdition({ ...edition, source_preferee: e.target.value })}>
-                <option value="">Aucune</option>{["FMI", "WB", "IHSI", "UIF", "DIR"].map((s) => <option key={s}>{s}</option>)}
+                <option value="">Aucune</option>{["FMI", "WB", "BRH", "IHSI", "UIF", "DIR"].map((s) => <option key={s}>{s}</option>)}
               </select></label>
             <label className="flex min-h-[44px] items-center gap-3 text-sm">
               <input type="checkbox" className="h-5 w-5 accent-marine" checked={edition.actif} onChange={(e) => setEdition({ ...edition, actif: e.target.checked })} />
@@ -69,10 +69,14 @@ export default function Catalogue() {
             <thead><tr className="text-left text-xs uppercase tracking-wide text-discret">
               {["Code", "Indicateur", "Unité", "Séries suivies", "Couverture", "Statut", ""].map((t, i) => <th key={i} className="border-b border-bordure px-3 py-2.5 font-semibold">{t}</th>)}
             </tr></thead>
-            <tbody>{visibles.map((k) => (
-              <tr key={k.code} className="border-b border-fond align-top">
+            <tbody>{visibles.map((k, i) => (
+              <Fragment key={k.code}>
+              {k.dimension !== visibles[i - 1]?.dimension && (
+                <tr><th colSpan={7} scope="colgroup" className="bg-fond px-3 py-2 text-left text-[13px] font-semibold text-marine">{k.dimension === "Auxiliaire" ? "Séries auxiliaires" : k.dimension}</th></tr>
+              )}
+              <tr className="border-b border-fond align-top">
                 <td className="px-3 py-2.5 font-semibold">{k.code}</td>
-                <td className="px-3 py-2.5"><div>{k.libelle}</div><div className="text-xs text-discret">{k.dimension} · {k.formule}{k.calcul ? ` · calcul : ${k.calcul}` : ""}</div></td>
+                <td className="px-3 py-2.5"><div>{k.libelle}</div><div className="text-xs text-discret">{k.formule}{k.calcul ? ` · calcul : ${k.calcul}` : ""}</div></td>
                 <td className="px-3 py-2.5">{k.unite}</td>
                 <td className="px-3 py-2.5 text-xs">{k.series.length === 0 ? <span className="text-discret">{k.source_attendue}</span> :
                   k.series.map((s) => <div key={s.code_serie}><strong>{s.source}</strong> {s.code_serie}{s.sexe !== "Total" ? ` (${s.sexe})` : ""}</div>)}</td>
@@ -82,7 +86,8 @@ export default function Catalogue() {
                   ton={!k.actif ? "neutre" : !k.est_kpi ? "neutre" : (k.nb_valeurs ?? 0) > 0 ? "succes" : "info"} /></td>
                 <td className="px-3 py-2.5">{admin && <Bouton variante="secondaire" onClick={() => setEdition({ code: k.code, libelle: k.libelle,
                   seuil_variation_pct: k.seuil_variation_pct, source_preferee: k.source_preferee ?? "", actif: k.actif })}>Modifier</Bouton>}</td>
-              </tr>))}
+              </tr>
+              </Fragment>))}
             </tbody>
           </table>
         </div>

@@ -1,6 +1,8 @@
 """Export des données PUBLIQUES de la base vers des fichiers JSON, pour le mode démonstration de l'interface
 (visualisation sur StackBlitz ou Netlify, sans serveur). Refuse d'exporter si la base contient des données
-de directions ou de l'UIF (règle n° 1 : rien de la BRH hors de ses serveurs)."""
+de directions ou de l'UIF (règle n° 1 : rien de la BRH hors de ses serveurs). Les rapports statistiques de la BRH
+(source BRH) sont publiés sur brh.ht : ce sont des données publiques.
+Les écrans Activités et Demandes d'accès montrent des exemples FICTIFS (app/data/demo_exemples.json)."""
 import io
 import json
 from datetime import date
@@ -16,7 +18,8 @@ from app.api.exports import tableau_observations
 from app.models import Chargement, Indicateur, Observation, Source
 from app.services.mises_a_jour import etat_source
 
-SOURCES_PUBLIQUES = {"WB", "FMI"}
+SOURCES_PUBLIQUES = {"WB", "FMI", "BRH"}
+EXEMPLES = Path(__file__).resolve().parent.parent / "data" / "demo_exemples.json"
 
 
 def _ecrire(dossier: Path, nom: str, contenu) -> Path:
@@ -29,7 +32,7 @@ def exporter_demo(session: Session, dossier: Path) -> list[Path]:
     non_publiques = session.scalar(select(func.count()).select_from(Observation).join(Source)
                                    .where(Source.code.not_in(SOURCES_PUBLIQUES)))
     if non_publiques:
-        raise SystemExit(f"Refus : la base contient {non_publiques} valeurs hors FMI et Banque mondiale. "
+        raise SystemExit(f"Refus : la base contient {non_publiques} valeurs hors FMI, Banque mondiale et rapports publiés de la BRH. "
                          "Le mode démonstration ne doit contenir que des données publiques.")
     dossier.mkdir(parents=True, exist_ok=True)
     for ancien in dossier.glob("*"):
@@ -51,6 +54,17 @@ def exporter_demo(session: Session, dossier: Path) -> list[Path]:
     p.update({"depots_ouverts": False, "directions": [], "institutions": []})
     ecrits.append(_ecrire(dossier, "depots-parametres.json", p))
     ecrits.append(_ecrire(dossier, "depots.json", []))
+    # Écrans ajoutés le 07/12/2026 : listes réelles (directions, départements, KPI) et exemples fictifs
+    from app.api.acces import directions_publiques
+    from app.api.activites import parametres as parametres_activites
+    from app.api.saisies import parametres as parametres_saisies
+
+    ecrits.append(_ecrire(dossier, "directions-publiques.json", directions_publiques(session=session)))
+    ecrits.append(_ecrire(dossier, "activites-parametres.json", parametres_activites(session=session, u=None)))
+    ecrits.append(_ecrire(dossier, "saisies-parametres.json", parametres_saisies(session=session, u=None)))
+    ecrits.append(_ecrire(dossier, "saisies.json", []))
+    for nom, contenu in json.loads(EXEMPLES.read_text(encoding="utf-8")).items():
+        ecrits.append(_ecrire(dossier, nom, contenu))
     for code in session.scalars(select(Source.code)):
         ecrits.append(_ecrire(dossier, f"historique-{code}.json", [
             api_chargements.resume_chargement(c) for c in session.scalars(
