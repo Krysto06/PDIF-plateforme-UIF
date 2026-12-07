@@ -194,6 +194,8 @@ def actualiser_population(session: Session, lues: list[dict], annee: int | None,
             continue
         c = candidates[0]
         c.population, c.adultes, c.population_annee, c.population_source = l["total"], l["adultes"], annee, source[:250]
+        c.femmes, c.hommes, c.rural = l.get("femmes"), l.get("hommes"), l.get("rural")
+        c.menages, c.superficie_km2 = l.get("menages"), l.get("superficie_km2")
         rattachees += 1
     detail = (f"{rattachees} communes mises à jour ({annee or 'année non lue'})"
               + (f" ; non rattachées : {', '.join(non_rattachees)}" if non_rattachees else "")
@@ -210,7 +212,7 @@ def charger_population(session: Session, contenu: bytes | None = None, nom_fichi
     import httpx
 
     from app.config import get_settings
-    from app.connectors.ihsi import annee_estimations, lien_pdf_population, lire_population_communes, textes_pdf
+    from app.connectors.ihsi import annee_estimations, lien_pdf_population, lire_communes_ihsi, textes_pdf
 
     if contenu is None:
         page = get_settings().ihsi_page_population
@@ -225,7 +227,7 @@ def charger_population(session: Session, contenu: bytes | None = None, nom_fichi
     textes = textes_pdf(contenu)
     annee = annee_estimations(textes)
     source = f"IHSI — Estimations désagrégées de la population haïtienne en {annee or '?'} (DSDS), population de 18 ans et plus"
-    r = actualiser_population(session, lire_population_communes(textes), annee, source, auteur=auteur)
+    r = actualiser_population(session, lire_communes_ihsi(textes), annee, source, auteur=auteur)
     tracer(session, auteur, "carte:population", "fichier", nom_fichier or "fichier importé")
     session.commit()
     return r
@@ -327,7 +329,19 @@ def resume_carte(session: Session) -> dict:
     if source_pop:
         dates["population"] = str(next(c.population_annee for c in communes if c.population_source))
     adultes_total = sum(c.adultes or 0 for c in communes)
+    # Toutes les communes, avec l'offre (points par type, y compris le réseau bancaire de référence) et la demande
+    # (IHSI) : l'interface les regroupe par département ou arrondissement et calcule les ratios offre / demande.
+    points_par_commune: dict[int, dict] = defaultdict(lambda: {"caisse": 0, "banque": 0, "banque_ref": 0})
+    for type_point, commune_id in session.execute(select(PointService.type, PointService.commune_id)
+                                                  .where(PointService.commune_id.is_not(None))):
+        points_par_commune[commune_id][type_point] += 1
+    toutes = [{
+        "code": c.code, "nom": c.nom, "departement": c.departement_code, "arrondissement": c.arrondissement,
+        "lon": c.lon, "lat": c.lat, **points_par_commune[c.id], "population": c.population, "adultes": c.adultes, "femmes": c.femmes,
+        "hommes": c.hommes, "rural": c.rural, "menages": c.menages, "superficie_km2": c.superficie_km2,
+    } for c in sorted(communes, key=lambda c: (c.departement_code, c.arrondissement or "", c.nom))]
     return {
+        "unites": toutes,
         "departements": departements,
         "communes": sorted(par_com.values(), key=lambda c: -(c["caisse"] + c["banque"])),
         "totaux": {**totaux, "communes_servies": len(par_com), "communes": len(communes),

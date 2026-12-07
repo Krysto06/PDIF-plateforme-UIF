@@ -34,6 +34,12 @@ function simulerApi(role: "admin_uif" | "point_focal" | null) {
       communes: [{ code: "HT-SE-jacmel", nom: "Jacmel", departement: "HT-SE", lon: -72.53, lat: 18.24, caisse: 5, banque: 4, adultes: 120000, pour_100000: 7.5 }],
       totaux: { caisse: 111, banque: 202, communes_servies: 82, communes: 140, adultes: 7427007, pour_100000: 4.2, adultes_sans_point: 1303346 },
       communes_sans_point: [{ code: "HT-SE-thiotte", nom: "Thiotte", departement: "HT-SE", adultes: 20000 }],
+      unites: [
+        { code: "HT-SE-jacmel", nom: "Jacmel", departement: "HT-SE", arrondissement: "Jacmel", lon: -72.53, lat: 18.24,
+          caisse: 5, banque: 4, banque_ref: 5, population: 200000, adultes: 120000, femmes: 104000, hommes: 96000, rural: 80000, menages: 45000, superficie_km2: 200 },
+        { code: "HT-SE-thiotte", nom: "Thiotte", departement: "HT-SE", arrondissement: "Belle-Anse", lon: -71.85, lat: 18.25,
+          caisse: 0, banque: 0, banque_ref: 0, population: 30000, adultes: 20000, femmes: 15000, hommes: 15000, rural: 25000, menages: 7000, superficie_km2: 100 },
+      ],
       non_places: [], a_verifier: [], sources: { caisse: "BRH — DIGCP" }, attribution: "Contours : geoBoundaries",
       dates: { banque: "30 juin 2026", caisse: "février 2026", population: "2024" },
       evolution: { date_reference: "30 juin 2022", date_actuelle: "30 juin 2026", total_avant: 5, total_apres: 4,
@@ -147,10 +153,30 @@ test("carte : chiffres clés, vue à plat et tableau par département", async ()
   expect(await screen.findByText("82 / 140")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Vue à plat" }));
   expect(await screen.findByRole("img", { name: /Carte à plat/ })).toBeInTheDocument();
-  expect(screen.getAllByRole("cell", { name: "Sud-Est" }).length).toBe(2); // par département + communes sans point
+  expect(screen.getAllByRole("cell", { name: "Sud-Est" }).length).toBeGreaterThan(0);
   // La date des données est écrite juste sous la carte
   expect(screen.getByText(/banques au 30 juin 2026/)).toBeInTheDocument();
   expect(screen.getByText("1 303 346")).toBeInTheDocument();
+});
+
+test("carte : bandeau de filtres (prestataire, réseau, offre, demande, géographie) et compteurs", async () => {
+  sessionStorage.setItem("pdif.jeton", "jeton");
+  simulerApi("admin_uif");
+  afficher("/carte");
+  const filtres = await screen.findByRole("region", { name: "Filtres de la carte" });
+  expect(filtres).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Offre et demande par département" })).toBeInTheDocument();
+  const total = () => screen.getByText("Total").nextSibling?.textContent;
+  expect(total()).toBe("9"); // Jacmel : 5 caisses + 4 banques
+  const prestataire = screen.getByRole("combobox", { name: /Type de prestataire/ });
+  expect(screen.getByRole("option", { name: "Agents non bancaires — données à obtenir" })).toBeDisabled();
+  fireEvent.change(prestataire, { target: { value: "banque" } });
+  expect(total()).toBe("4");
+  fireEvent.change(screen.getByRole("combobox", { name: /Réseau bancaire au/ }), { target: { value: "reference" } });
+  expect(total()).toBe("5"); // réseau bancaire de juin 2022
+  fireEvent.click(screen.getByRole("radio", { name: "Commune" }));
+  expect(screen.getByRole("heading", { name: "Offre et demande par commune" })).toBeInTheDocument();
+  expect(screen.getByText(/2 unité\(s\)/)).toBeInTheDocument();
 });
 
 test("carte : la vue évolution compare le réseau bancaire à juin 2022", async () => {

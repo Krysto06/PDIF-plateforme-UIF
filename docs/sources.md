@@ -131,6 +131,26 @@ Données publiées sur brh.ht : publiques, donc admises dans le mode démonstrat
   `python -m app.cli charger-population` (téléchargement) ou `charger-population fichier.pdf`.
   La carte en tire les **points de service pour 100 000 adultes** (même unité qu'ACC-01) et les communes peuplées
   sans aucun point (1 303 346 adultes dans 58 communes au 07/12/2026).
+- **Indicateurs de demande et arrondissements** (07/12/2026, même document IHSI) : par commune, population totale,
+  femmes, hommes, 18 ans et plus, population rurale (ligne « Zones Rurales » ; à défaut total − urbain), nombre de
+  ménages et superficie (tableaux impairs 239 à 259 : « Population totale, ménages, superficie et densité »).
+  Contrôles : 3 946 511 ruraux (= total national publié), ménages égaux aux totaux départementaux publiés là où ils
+  sont lisibles. Les **42 arrondissements** sont lus dans les en-têtes « I- ARRONDISSEMENT DE … » (coquilles du
+  document gérées : « ARRONDISSEMNT », « ARRONDISSMENT », numéro absent) et enregistrés dans la colonne
+  `arrondissement` de `backend/app/data/communes.csv` (noms remis en minuscules accentuées).
+- **Contours des communes et des arrondissements** (07/12/2026) : geoBoundaries HTI ADM3 (140 communes, FEWS NET 2018,
+  CC BY 4.0), fichier simplifié téléchargé depuis l'API `https://www.geoboundaries.org/api/current/gbOpen/HTI/ADM3/`,
+  simplifié avec mapshaper (18 %), joint à `communes.csv` par `nom_source` ; arrondissements obtenus en fusionnant
+  les communes d'un même arrondissement. Fichiers `frontend/public/geo/communes.json` (90 Ko) et `arrondissements.json` (44 Ko).
+- **Modèle du bandeau de filtres** : « Cartographie des points de services financiers » de la BRH
+  (`https://www.brh.ht/cartographie-des-points-financiers/`), tableau de bord Tableau Public
+  « Cartographie-InclusionFinancière (février 2020) », profil de la BRH, réalisé avec USAID et MIX, données 2017 et 2018,
+  8 onglets (consulté le 07/12/2026). Filtres : type de prestataire (agent non bancaire, banque commerciale, caisse
+  populaire, IMF, maison de transfert), type de point (agence, agent, ATM), année ; indicateur d'offre (nombre de
+  points, points pour 10 000 habitants) ; indicateur de demande (population, ménages, superficie, part rurale ou
+  urbaine, marchés, points de santé) ; niveau pays, département, arrondissement, commune ; ratio offre/demande avec
+  médiane. Repris dans la PDIF avec nos données ; **pas encore de données à jour** pour les IMF, agents non bancaires,
+  maisons de transfert et distributeurs (à demander à la DSBIF et à la DIGCP), ni pour les marchés et points de santé.
 
 ## Valeurs de contrôle (fiche, section 8.5) — retrouvées le 16/11/2026
 

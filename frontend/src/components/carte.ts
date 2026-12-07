@@ -1,5 +1,6 @@
 // Outils communs aux deux vues de la carte (3D et à plat) : projection, données, couleurs.
 import { nombre } from "../format";
+import type { UniteCommune } from "./offreDemande";
 
 export type Calque = "tous" | "caisse" | "banque";
 // Mesure qui colore les départements : nombre de points, ou points pour 100 000 adultes (population IHSI)
@@ -26,9 +27,10 @@ export type Carte = {
   non_places: { type: string; institution: string; lieu: string }[];
   a_verifier: { type: string; institution: string; lieu: string; commune: string }[];
   sources: Record<string, string>; dates?: Record<string, string | null>; evolution?: Evolution | null; attribution: string;
+  unites?: UniteCommune[];
 };
 type Geometrie = { type: "Polygon" | "MultiPolygon"; coordinates: number[][][] | number[][][][] };
-export type Contours = { features: { properties: { code: string; nom: string }; geometry: Geometrie }[] };
+export type Contours = { features: { properties: { code: string; nom: string; departement?: string; arrondissement?: string }; geometry: Geometrie }[] };
 
 // Projection simple (équirectangulaire) sur un cadre de 640 × 496 couvrant Haïti
 export const LARGEUR = 640;

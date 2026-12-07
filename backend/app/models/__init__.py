@@ -337,12 +337,18 @@ class Commune(Base):
     nom: Mapped[str] = mapped_column(String(120))
     nom_source: Mapped[str] = mapped_column(String(120))  # nom dans les contours geoBoundaries
     departement_code: Mapped[str] = mapped_column(String(10))
+    arrondissement: Mapped[str | None] = mapped_column(String(80))  # 42 arrondissements (IHSI), dans communes.csv
     lon: Mapped[float] = mapped_column(Float)
     lat: Mapped[float] = mapped_column(Float)
     # Estimations de l'IHSI (PDF « Estimations désagrégées de la population », chargées par la commande
-    # « charger-population ») : population totale et population de 18 ans et plus
+    # « charger-population ») : population totale, 18 ans et plus, par sexe, rurale ; ménages ; superficie
     population: Mapped[int | None] = mapped_column(Integer)
     adultes: Mapped[int | None] = mapped_column(Integer)
+    femmes: Mapped[int | None] = mapped_column(Integer)
+    hommes: Mapped[int | None] = mapped_column(Integer)
+    rural: Mapped[int | None] = mapped_column(Integer)  # population des zones rurales
+    menages: Mapped[int | None] = mapped_column(Integer)
+    superficie_km2: Mapped[float | None] = mapped_column(Float)
     population_annee: Mapped[int | None] = mapped_column(Integer)
     population_source: Mapped[str | None] = mapped_column(String(250))
 

@@ -243,6 +243,10 @@ Le design suit les maquettes :
    Date des données écrite juste sous la carte ; vue « Évolution depuis juin 2022 » (réseau bancaire comparé au
    rapport de référence, zoom sur l'aire métropolitaine) ; population IHSI 2024 par commune → points pour 100 000
    adultes et communes peuplées sans aucun point.
+   Bandeau de filtres sur le modèle de la cartographie BRH (Tableau Public 2017-2018) : prestataire, date du réseau
+   bancaire, indicateur d'offre, indicateur de demande (IHSI), niveau pays/département/arrondissement/commune avec
+   sélection en cascade, compteurs total/sélectionnés/non placés ; vue à plat colorée par offre, demande ou ratio ;
+   graphique offre / demande / ratio avec médiane.
 6. **Catalogue des données** et **Rapports et exports** (CSV et Excel ; questionnaire FAS plus tard).
 
 Accessibilité : vrais `<button>`, `<label>`, contraste suffisant, zones cliquables de 44 px minimum.

@@ -26,13 +26,14 @@ La fiche de mise en œuvre est dans [`CLAUDE.md`](CLAUDE.md).
 | 14 | Mises à jour planifiées, retards signalés | ✅ |
 | 15 | Exports, documentation, procédure d'installation BRH | ✅ procédure rédigée, **non appliquée** |
 
+| 21 | Carte : bandeau de filtres sur le modèle de la cartographie BRH (prestataire, date, offre, demande IHSI, pays/département/arrondissement/commune, compteurs), ratio offre/demande avec médiane, contours des communes et arrondissements (07/12/2026) | ✅ |
 | 20 | Carte : date des données sous la carte, évolution du réseau bancaire depuis juin 2022, population IHSI 2024 par commune (points pour 100 000 adultes) ; calendrier des mises à jour écrit en clair (07/12/2026) | ✅ |
 | 19 | Carte des points de service (vue 3D et vue à plat) : 111 comptoirs de caisses populaires (DIGCP) et présences bancaires mises à jour avec le rapport BRH (07/12/2026) | ✅ |
 | 18 | KPI rangés en 10 thèmes (32 KPI) ; connecteur BRH (rapports statistiques trimestriels) ; saisie manuelle de données (fonds de garantie, FinScope, caisses populaires) (07/12/2026) | ✅ |
 | 17 | Activités de l'UIF : saisie après chaque activité, validation, alimentation de EF-01, EF-02 et du nouveau EF-04 (07/12/2026) | ✅ |
 | 16 | Page d'entrée sur une colonne, connexion par email `@brh.ht`, demandes d'accès des autres directions, palette de la Revue RDCCF : marine, bleu ciel, jaune doré (07/12/2026) | ✅ |
 
-Tests : 125 tests backend (pytest) et 11 tests interface (Vitest).
+Tests : 125 tests backend (pytest) et 12 tests interface (Vitest).
 
 Contours de la carte : geoBoundaries (FEWS NET, 2018), licence CC BY 4.0.
 
