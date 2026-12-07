@@ -144,6 +144,7 @@ Une nouvelle valeur pour une même clé n'écrase jamais l'ancienne : l'historiq
 | MPM-02 | Crédits garantis aux MPME | Fonds de garantie (phase 3) |
 | EF-01 | Supports PNEF distribués | UIF (formulaire) |
 | EF-02 | Personnes touchées par l'éducation financière | UIF (formulaire) |
+| EF-04 | Sessions d'éducation financière réalisées (ajouté le 07/12/2026) | UIF (rubrique Activités) |
 | EF-03 | Score de culture financière | Enquête (saisie manuelle) |
 | CON-01 | Plaintes reçues et traitées dans les délais | Données BRH (phase 3) |
 | VER-01 | Part du crédit vert dans le portefeuille | Pilote finance verte (phase 3) |

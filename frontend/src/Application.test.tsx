@@ -22,6 +22,12 @@ function simulerApi(role: "admin_uif" | "point_focal" | null) {
     if (url.includes("/api/depots/parametres")) return Response.json({ depots_ouverts: false, directions: [{ id: 1, nom: "Direction fictive" }],
       types_institution: [], institutions: [], types_donnees: [] });
     if (url.includes("/api/referentiels")) return Response.json({ departements: [], pays: [] });
+    if (url.includes("/api/activites/parametres")) return Response.json({
+      types: [{ code: "session_ef", libelle: "Session d'éducation financière" }, { code: "autre", libelle: "Autre, préciser" }],
+      publics: [{ code: "migrants", libelle: "Migrants" }, { code: "deplaces", libelle: "Personnes déplacées" }, { code: "autre", libelle: "Autre, préciser" }],
+      departements: [{ code: "HT-SE", nom: "Sud-Est" }] });
+    if (url.includes("/api/activites/resume")) return Response.json({ annee: 2026, nb_activites: 0, nb_sessions: 0,
+      personnes_touchees: 0, part_femmes_pct: null, supports_distribues: 0, a_valider: 0 });
     if (url.includes("/api/public/directions")) return Response.json([{ code: "DMAE", nom: "Direction Monnaie et Analyse Économique" }]);
     return Response.json([]);
   });
@@ -104,4 +110,17 @@ test("seule l'administratrice voit le menu Demandes d'accès", async () => {
   afficher("/");
   const nav = await screen.findByRole("navigation", { name: "Navigation principale" });
   expect(nav).toHaveTextContent("Demandes d'accès");
+});
+
+test("activités : le total se calcule et « Autre » ouvre une case à remplir", async () => {
+  sessionStorage.setItem("pdif.jeton", "jeton");
+  simulerApi("admin_uif");
+  afficher("/activites");
+  expect(await screen.findByRole("heading", { name: "Activités de l'UIF" })).toBeInTheDocument();
+  await screen.findByRole("option", { name: "Personnes déplacées" });
+  fireEvent.change(screen.getByLabelText("Femmes touchées"), { target: { value: "64" } });
+  fireEvent.change(screen.getByLabelText("Hommes touchés"), { target: { value: "58" } });
+  expect(screen.getByLabelText("Total (EF-02)")).toHaveTextContent("122");
+  fireEvent.change(screen.getByLabelText("Public visé"), { target: { value: "autre" } });
+  expect(screen.getByLabelText("Précisez le public visé")).toBeInTheDocument();
 });

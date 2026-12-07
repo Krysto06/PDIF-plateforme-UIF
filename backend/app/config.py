@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     # Mises à jour planifiées (étape 14)
     planification_active: bool = False
 
+    # Dossier des pièces jointes (rapports d'activité PDF). Jamais dans le dépôt Git.
+    dossier_fichiers: str = "./fichiers"
+
     # Le dépôt par les directions n'est ouvert qu'une fois la plateforme hébergée à la BRH (règle n° 1)
     depots_directions_ouverts: bool = False
 

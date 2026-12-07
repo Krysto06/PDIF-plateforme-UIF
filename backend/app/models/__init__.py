@@ -1,8 +1,9 @@
 """Tables de la PDIF. Le détail de chaque table et variable est dans docs/dictionnaire.md."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from sqlalchemy import (
     Boolean,
+    Date,
     DateTime,
     Float,
     ForeignKey,
@@ -262,6 +263,45 @@ class DemandeAcces(Base):
     commentaire: Mapped[str | None] = mapped_column(Text)
 
     direction: Mapped[Direction | None] = relationship()
+
+
+class Activite(Base):
+    """Activité menée par l'UIF (session d'éducation financière, atelier...). Une fois validée, ses chiffres
+    alimentent EF-01 (supports), EF-02 (personnes touchées, par sexe) et EF-04 (sessions)."""
+
+    __tablename__ = "activite"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    type_activite: Mapped[str] = mapped_column(String(60))
+    type_autre: Mapped[str | None] = mapped_column(String(200))  # si « Autre, préciser »
+    titre: Mapped[str] = mapped_column(String(250))
+    date_debut: Mapped[date] = mapped_column(Date)
+    date_fin: Mapped[date] = mapped_column(Date)
+    departement_id: Mapped[int] = mapped_column(ForeignKey("departement.id"))
+    commune: Mapped[str | None] = mapped_column(String(120))
+    public_vise: Mapped[str] = mapped_column(String(60))
+    public_autre: Mapped[str | None] = mapped_column(String(200))
+    partenaires: Mapped[str | None] = mapped_column(String(300))
+    nb_sessions: Mapped[int] = mapped_column(Integer, default=1)
+    participants_f: Mapped[int] = mapped_column(Integer, default=0)
+    participants_h: Mapped[int] = mapped_column(Integer, default=0)
+    supports_distribues: Mapped[int] = mapped_column(Integer, default=0)
+    commentaire: Mapped[str | None] = mapped_column(Text)
+    rapport_nom: Mapped[str | None] = mapped_column(String(250))  # nom d'origine du PDF joint
+    rapport_fichier: Mapped[str | None] = mapped_column(String(100))  # nom de stockage (aléatoire)
+    rapport_sans_nom_certifie: Mapped[bool] = mapped_column(Boolean, default=False)
+    statut: Mapped[str] = mapped_column(String(15), default="à valider")  # brouillon | à valider | validée | renvoyée
+    auteur: Mapped[str] = mapped_column(String(120))
+    cree_le: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=maintenant)
+    validee_par: Mapped[str | None] = mapped_column(String(120))
+    validee_le: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    motif_renvoi: Mapped[str | None] = mapped_column(Text)
+    chargement_id: Mapped[int | None] = mapped_column(ForeignKey("chargement.id"))
+
+    departement: Mapped[Departement] = relationship()
+
+    @property
+    def participants_total(self) -> int:
+        return self.participants_f + self.participants_h
 
 
 class Journal(Base):

@@ -44,3 +44,6 @@ export const IconeCadenas = ({ taille = 18 }: P) => (
 export const IconeUtilisateurs = ({ taille = 18 }: P) => (
   <svg {...base(taille)}><circle cx="9" cy="8" r="3.5" /><path d="M3 20a6 6 0 0 1 12 0" /><path d="M16 4.5a3.5 3.5 0 0 1 0 7" /><path d="M18 14a6 6 0 0 1 3 6" /></svg>
 );
+export const IconeActivite = ({ taille = 18 }: P) => (
+  <svg {...base(taille)}><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4" /><path d="M8 3v4" /><path d="M3 10h18" /><path d="m9 15 2 2 4-4" /></svg>
+);

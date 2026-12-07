@@ -11,7 +11,7 @@ export type Ton = keyof typeof TONS;
 
 const PAR_STATUT: Record<string, Ton> = {
   "chargé": "succes", "réussi": "succes", "à jour": "succes", recente: "succes",
-  "en contrôle": "attention", "alerte": "attention", "en attente": "attention", "acceptée": "succes", "refusée": "danger", "en retard": "attention",
+  "en contrôle": "attention", "alerte": "attention", "en attente": "attention", "acceptée": "succes", "refusée": "danger", "à valider": "attention", "validée": "succes", "renvoyée": "danger", brouillon: "neutre", "en retard": "attention",
   a_surveiller: "attention", "en cours": "info", "reçu": "info", "accepté": "info", a_collecter: "info",
   "rejeté": "danger", "échec": "danger", "erreur": "danger", "en erreur": "danger", ancienne: "danger",
   "jamais chargée": "neutre",

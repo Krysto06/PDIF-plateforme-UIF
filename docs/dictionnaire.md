@@ -72,6 +72,13 @@ jamais le mot de passe en clair), `role_id`, `direction_id` (point focal), `acti
 `direction_autre` (texte libre si « Autre »), `statut` (en attente / acceptée / refusée), `cree_le`, `traitee_par`,
 `traitee_le`, `commentaire` (motif du refus).
 
+**activite** — activité de l'UIF. `type_activite` (session_ef, atelier, campagne_medias, distribution_supports,
+autre) et `type_autre`, `titre`, `date_debut`, `date_fin`, `departement_id`, `commune`, `public_vise` (eleves, femmes,
+mpme, agriculteurs, migrants, deplaces, grand_public, autre) et `public_autre`, `partenaires`, `nb_sessions`,
+`participants_f`, `participants_h`, `supports_distribues`, `commentaire`, `rapport_nom` et `rapport_fichier` (PDF
+stocké dans `DOSSIER_FICHIERS/activites/`, hors du dépôt), `rapport_sans_nom_certifie`, `statut` (brouillon /
+à valider / validée / renvoyée), `auteur`, `validee_par`, `validee_le`, `motif_renvoi`, `chargement_id`.
+
 **journal** — `horodatage`, `utilisateur`, `action` (connexion, chargement, validation:accepter, kpi:modification…), `objet`, `detail`.
 
 ## Format normalisé (toutes sources)

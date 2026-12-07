@@ -15,6 +15,7 @@ MPM-01;Part des MPME ayant un compte;MPME;%;MPME ayant un compte / total des MPM
 MPM-02;Crédits garantis aux MPME;MPME;HTG;Encours des crédits garantis aux MPME;;Fonds de garantie (phase 3);;annuelle;3;true;true;50.0;140
 EF-01;Supports PNEF distribués;Éducation financière;nombre;Nombre de supports d'éducation financière distribués;;UIF (formulaire);UIF;annuelle;1;true;true;100.0;150
 EF-02;Personnes touchées par l'éducation financière;Éducation financière;nombre;Nombre de personnes touchées par les actions d'éducation financière;;UIF (formulaire);UIF;annuelle;1;true;true;100.0;160
+EF-04;Sessions d'éducation financière réalisées;Éducation financière;nombre;Nombre de sessions d'éducation financière réalisées par l'UIF (saisies dans « Activités de l'UIF »);;UIF (formulaire);UIF;annuelle;1;true;false;100.0;165
 EF-03;Score de culture financière;Éducation financière;score;Score moyen de culture financière de l'enquête;;Enquête (saisie manuelle);;ponctuelle;1;true;false;50.0;170
 CON-01;Plaintes reçues et traitées dans les délais;Protection du consommateur;%;Plaintes traitées dans les délais / plaintes reçues × 100;;Données BRH (phase 3);;annuelle;3;true;false;50.0;180
 VER-01;Part du crédit vert dans le portefeuille;Finance verte;%;Encours du crédit vert / encours total des crédits × 100;;Pilote finance verte (phase 3);;annuelle;3;true;false;50.0;190

@@ -26,9 +26,10 @@ La fiche de mise en œuvre est dans [`CLAUDE.md`](CLAUDE.md).
 | 14 | Mises à jour planifiées, retards signalés | ✅ |
 | 15 | Exports, documentation, procédure d'installation BRH | ✅ procédure rédigée, **non appliquée** |
 
+| 17 | Activités de l'UIF : saisie après chaque activité, validation, alimentation de EF-01, EF-02 et du nouveau EF-04 (07/12/2026) | ✅ |
 | 16 | Page d'entrée sur une colonne, connexion par email `@brh.ht`, demandes d'accès des autres directions, palette bleu marine et jaune (07/12/2026) | ✅ |
 
-Tests : 97 tests backend (pytest) et 7 tests interface (Vitest).
+Tests : 103 tests backend (pytest) et 8 tests interface (Vitest).
 
 ## Voir la démonstration (sans rien installer)
 

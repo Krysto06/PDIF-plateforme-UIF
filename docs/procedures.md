@@ -17,6 +17,16 @@ Voir la section « Lancement » du `README.md`.
 - Les 24 directions, unités et entités de la BRH sont chargées par `python -m app.cli init` (liste reprise de
   brh.ht, page « Directions et Unités », le 07/12/2026). Pour en ajouter une : `POST /api/directions`.
 
+### Saisir et valider une activité de l'UIF
+
+1. Après une activité, un cadre ouvre **Activités de l'UIF**, remplit la fiche (type, dates, département, public,
+   femmes et hommes touchés, sessions, supports) et peut joindre le rapport en PDF, en certifiant qu'il ne contient
+   aucun nom. Il clique sur **Envoyer pour validation** (ou garde un brouillon).
+2. L'administratrice clique sur **Valider** : EF-01, EF-02 et EF-04 de l'année sont recalculés et chargés (source UIF),
+   avec les contrôles qualité habituels. Ou elle écrit un motif et clique sur **Renvoyer** : l'auteur corrige et renvoie.
+3. Une activité validée ne se modifie plus. Les rapports PDF sont rangés dans le dossier `DOSSIER_FICHIERS` (à
+   sauvegarder avec la base sur le serveur de la BRH).
+
 ### Traiter une demande d'accès (agents des autres directions)
 
 1. L'agent clique sur « Demander un accès » sous le formulaire de connexion et indique son nom, son email `@brh.ht`

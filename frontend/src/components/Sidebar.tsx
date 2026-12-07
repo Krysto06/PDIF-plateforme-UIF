@@ -4,7 +4,7 @@ import { DEMO } from "../api";
 import { useAuth } from "../auth";
 import {
   IconeCatalogue, IconeConnexion, IconeBouclier, IconeDepot, IconeFermer, IconeRapport, IconeSortie, IconeTableau,
-  IconeUtilisateurs,
+  IconeUtilisateurs, IconeActivite,
 } from "./Icones";
 
 type Lien = { vers: string; libelle: string; icone: ReactElement };
@@ -14,6 +14,7 @@ const LIENS_UIF: Lien[] = [
   { vers: "/connexions", libelle: "Sources et connexions", icone: <IconeConnexion /> },
   { vers: "/qualite", libelle: "Contrôle qualité", icone: <IconeBouclier /> },
   { vers: "/depot", libelle: "Dépôt de données", icone: <IconeDepot /> },
+  { vers: "/activites", libelle: "Activités de l'UIF", icone: <IconeActivite /> },
   { vers: "/catalogue", libelle: "Catalogue des données", icone: <IconeCatalogue /> },
   { vers: "/rapports", libelle: "Rapports et exports", icone: <IconeRapport /> },
 ];

@@ -21,6 +21,9 @@ function fichierDemo(chemin: string): string | null {
     [/^\/api\/depots$/, () => "depots"],
     [/^\/api\/public\/directions$/, () => "directions-publiques"],
     [/^\/api\/acces\/demandes$/, () => "demandes-acces"],
+    [/^\/api\/activites\/parametres$/, () => "activites-parametres"],
+    [/^\/api\/activites\/resume$/, () => "activites-resume"],
+    [/^\/api\/activites$/, () => "activites"],
   ];
   for (const [motif, nom] of r) {
     const m = route.match(motif);

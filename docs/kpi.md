@@ -241,6 +241,24 @@ Ce fichier est généré à partir du CSV initial : la base peut avoir été mod
 | KPI ou série auxiliaire | KPI |
 | Seuil de variation inhabituelle | ±100 % d'une année sur l'autre |
 
+## EF-04 — Sessions d'éducation financière réalisées
+
+| Champ | Valeur |
+| --- | --- |
+| Dimension | Éducation financière |
+| Unité | nombre |
+| Définition | Nombre de sessions d'éducation financière réalisées par l'UIF (saisies dans « Activités de l'UIF ») |
+| Source attendue | UIF (formulaire) |
+| Source affichée en priorité | UIF |
+| Fréquence | annuelle |
+| Phase | 1 |
+| KPI ou série auxiliaire | KPI (ajouté le 07/12/2026, provisoire comme tout le référentiel) |
+| Seuil de variation inhabituelle | ±100 % d'une année sur l'autre |
+
+**Alimentation de EF-01, EF-02 et EF-04** : à chaque activité validée, les totaux de l'année (toutes les activités
+validées, rattachées à l'année de leur date de début) sont recalculés pour tout le pays et par département, et chargés
+avec la source UIF. EF-02 est ventilé par sexe (F, H, Total).
+
 ## EF-03 — Score de culture financière
 
 | Champ | Valeur |

@@ -92,7 +92,7 @@ MODELES_DEPOT: dict[str, Modele] = {
         _modele_depot("plaintes", "Plaintes des consommateurs", ("CON-01",)),
         _modele_depot("credit_vert", "Crédit vert", ("VER-01",)),
         _modele_depot("garanties_mpme", "Crédits garantis aux MPME", ("MPM-02",)),
-        _modele_depot("education_financiere", "Éducation financière (UIF)", ("EF-01", "EF-02")),
+        _modele_depot("education_financiere", "Éducation financière (UIF)", ("EF-01", "EF-02", "EF-04")),
     )
 }
 

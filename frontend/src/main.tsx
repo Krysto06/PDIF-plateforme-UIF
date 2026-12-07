@@ -8,6 +8,7 @@ import "./index.css";
 import { FournisseurAuth, useAuth } from "./auth";
 import Layout from "./components/Layout";
 import Acces from "./pages/Acces";
+import Activites from "./pages/Activites";
 import Catalogue from "./pages/Catalogue";
 import Connexions from "./pages/Connexions";
 import Dashboard from "./pages/Dashboard";
@@ -38,6 +39,7 @@ export function Application() {
         <Route path="catalogue" element={<Protege uif><Catalogue /></Protege>} />
         <Route path="rapports" element={<Protege uif><Rapports /></Protege>} />
         <Route path="acces" element={<Protege uif><Acces /></Protege>} />
+        <Route path="activites" element={<Protege uif><Activites /></Protege>} />
         <Route path="depot" element={<Depot />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

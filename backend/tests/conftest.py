@@ -12,6 +12,8 @@ os.environ["HTTP_ATTENTE_SECONDES"] = "0"
 os.environ["HTTP_ESSAIS"] = "3"
 os.environ["DEPOTS_DIRECTIONS_OUVERTS"] = "true"
 os.environ["PLANIFICATION_ACTIVE"] = "false"
+import tempfile  # noqa: E402
+os.environ["DOSSIER_FICHIERS"] = tempfile.mkdtemp(prefix="pdif-fichiers-")
 
 import httpx  # noqa: E402
 import pytest  # noqa: E402

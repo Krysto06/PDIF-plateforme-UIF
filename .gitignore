@@ -12,6 +12,8 @@ __pycache__/
 *.sqlite
 *.sqlite3
 data/
+# Pièces jointes déposées dans la plateforme (rapports d'activité)
+fichiers/
 # Exception : les listes de référence de l'application (pays, KPI, sources...) ne sont pas des données de la BRH
 !backend/app/data/
 # Node
