@@ -29,7 +29,7 @@ La fiche de mise en œuvre est dans [`CLAUDE.md`](CLAUDE.md).
 | 19 | Carte des points de service (vue 3D et vue à plat) : 111 comptoirs de caisses populaires (DIGCP) et présences bancaires mises à jour avec le rapport BRH (07/12/2026) | ✅ |
 | 18 | KPI rangés en 10 thèmes (32 KPI) ; connecteur BRH (rapports statistiques trimestriels) ; saisie manuelle de données (fonds de garantie, FinScope, caisses populaires) (07/12/2026) | ✅ |
 | 17 | Activités de l'UIF : saisie après chaque activité, validation, alimentation de EF-01, EF-02 et du nouveau EF-04 (07/12/2026) | ✅ |
-| 16 | Page d'entrée sur une colonne, connexion par email `@brh.ht`, demandes d'accès des autres directions, palette bleu marine et jaune (07/12/2026) | ✅ |
+| 16 | Page d'entrée sur une colonne, connexion par email `@brh.ht`, demandes d'accès des autres directions, palette de la Revue RDCCF : marine, bleu ciel, jaune doré (07/12/2026) | ✅ |
 
 Tests : 118 tests backend (pytest) et 9 tests interface (Vitest).
 

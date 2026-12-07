@@ -216,12 +216,14 @@ Un échec bloque le chargement. Une alerte demande une validation humaine (accep
 ## 10. Écrans (voir les maquettes)
 
 Le design suit les maquettes :
-- palette « C » choisie par Krystofia le 07/12/2026 : bleu marine profond `#061a66`, jaune citron `#f2e600`, fond `#eef0f8`,
-  texte `#1b2433` (le jaune sert de fond ou de trait, jamais de texte sur fond clair) ;
-- police IBM Plex Sans ;
+- palette « Revue » choisie par Krystofia le 07/12/2026 : les couleurs de la **Revue RDCCF de l'UIF** (couverture) —
+  bleu marine `#042c48`, bleu ciel `#00a7e0`, jaune doré `#ffc60a`, bleu pâle `#def0fa`, fond `#f1f6fa`, texte `#1b2433`.
+  Le bleu ciel et le jaune servent de fond ou de trait (double trait « ciel + jaune » de la revue), jamais de texte sur fond clair ;
+- police IBM Plex Sans pour le texte, **Barlow Condensed** (majuscules, gras) pour les grands titres, comme la revue ;
 - **menu latéral bleu marine sur toute la hauteur**, qui passe au-dessus du contenu sur téléphone.
 
-0. **Connexion** : page séparée, une seule colonne verticale (pas de panneau bleu). Connexion par **adresse email
+0. **Connexion** : page séparée, une seule colonne verticale, dans l'esprit de la couverture de la revue : haut blanc
+   avec PDIF et une loupe bleu pâle, double trait ciel + jaune, bas bleu marine qui porte le formulaire. Connexion par **adresse email
    `@brh.ht`**. Lien « Demander un accès » pour les autres directions ; l'administratrice valide chaque demande.
    L'espace (UIF ou direction) dépend du rôle. Pas de dépôt sans compte (traçabilité, règle n° 6).
 1. **Tableau de bord** :

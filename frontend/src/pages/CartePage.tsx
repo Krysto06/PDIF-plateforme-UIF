@@ -94,7 +94,7 @@ export default function CartePage() {
                 const caisse = calque === "caisse" || (calque === "tous" && c.caisse >= c.banque);
                 return (
                   <circle key={c.code} cx={x} cy={y} r={Math.max(3.2, Math.sqrt(v) * 3.1)} fill={caisse ? JAUNE : BLEU_BANQUE} fillOpacity={0.9}
-                    stroke={caisse ? "#061a66" : "#fff"} strokeWidth={1}
+                    stroke={caisse ? "#042c48" : "#fff"} strokeWidth={1}
                     onMouseEnter={() => setSurvol(`${c.nom} (${nomsDep[c.departement]}) : ${c.caisse} point(s) de caisses, ${c.banque} présence(s) bancaire(s)`)}>
                     <title>{c.nom}</title>
                   </circle>

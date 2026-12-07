@@ -254,12 +254,12 @@ function ListeActivites() {
               placeholder="Déroulement, difficultés, suites prévues" />
           </Champ>
 
-          <div className="flex flex-col gap-3 rounded-xl border border-[#e8dc4a] bg-[#fdfbe0] p-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-[#f5d36b] bg-[#fff7dc] p-4">
             <Champ libelle="Rapport d'activité (PDF, 10 Mo au plus, facultatif)">
               <input type="file" accept="application/pdf,.pdf" className="text-sm font-normal text-texte"
                 onChange={(e) => setRapport(e.target.files?.[0] ?? null)} />
             </Champ>
-            <label className="flex items-start gap-2.5 text-sm text-[#5c5200]">
+            <label className="flex items-start gap-2.5 text-sm text-[#5c4300]">
               <input type="checkbox" className="mt-0.5 h-5 w-5 flex-none accent-marine" checked={sansNom} onChange={(e) => setSansNom(e.target.checked)} />
               Je certifie que le rapport ne contient aucun nom de participant (pas de liste de présence nominative).
             </label>

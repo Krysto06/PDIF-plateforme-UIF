@@ -33,12 +33,12 @@ export function cheminSvg(g: Geometrie): string {
 export const valeurDep = (d: DepCarte | undefined, c: Calque) => !d ? 0 : c === "tous" ? d.caisse + d.banque : d[c];
 export const valeurCom = (d: ComCarte, c: Calque) => (c === "tous" ? d.caisse + d.banque : d[c]);
 
-// Du bleu très clair au bleu marine de la PDIF selon l'intensité (racine carrée pour lisser l'écart avec l'Ouest)
+// Du bleu pâle au bleu marine de la PDIF selon l'intensité (racine carrée pour lisser l'écart avec l'Ouest)
 export function teinte(v: number, max: number): string {
   const t = max ? Math.sqrt(v / max) : 0;
-  const a = [223, 230, 250], b = [6, 26, 102];
+  const a = [222, 240, 250], b = [4, 44, 72];
   return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
 }
 
-export const JAUNE = "#f2e600";
-export const BLEU_BANQUE = "#3d63d6";
+export const JAUNE = "#ffc60a";
+export const BLEU_BANQUE = "#00a7e0";

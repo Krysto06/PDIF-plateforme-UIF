@@ -28,7 +28,7 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
       const largeur = el.clientWidth, hauteur = el.clientHeight;
       rendu.setPixelRatio(Math.min(2, window.devicePixelRatio));
       rendu.setSize(largeur, hauteur);
-      rendu.setClearColor(0xdfe5f5);
+      rendu.setClearColor(0xdef0fa);
       rendu.shadowMap.enabled = true;
       el.appendChild(rendu.domElement);
 
@@ -158,7 +158,7 @@ export default function Carte3D({ carte, contours, calque, rotation, nomsDep, su
   }, [carte, contours, calque, nomsDep, surIndisponible]);
 
   return (
-    <div ref={zone} className="relative h-[520px] w-full cursor-grab touch-none overflow-hidden rounded-xl bg-[#dfe5f5]"
+    <div ref={zone} className="relative h-[520px] w-full cursor-grab touch-none overflow-hidden rounded-xl bg-ciel-pale"
       role="img" aria-label="Carte en 3D des points de service financiers par département et par commune">
       {bulle && (
         <div className="pointer-events-none absolute z-10 max-w-[240px] rounded-lg border border-champ bg-white px-2.5 py-1.5 text-xs text-texte"

@@ -51,7 +51,7 @@ export default function DemandeAcces() {
     return (
       <PagePublique>
         <div className="flex flex-col gap-3" role="status">
-          <h2 className="m-0 text-xl font-semibold text-marine">Demande envoyée</h2>
+          <h2 className="m-0 font-titre text-[26px] font-bold uppercase tracking-wide text-marine">Demande envoyée</h2>
           <p className="m-0 text-sm leading-relaxed text-discret">
             L'administratrice de l'UIF va examiner votre demande. Si elle l'accepte, vous recevrez vos accès à l'adresse {email.trim().toLowerCase()}.
           </p>
@@ -67,11 +67,11 @@ export default function DemandeAcces() {
     <PagePublique>
       <form onSubmit={soumettre} className="flex flex-col gap-4" noValidate>
         <div className="flex flex-col gap-1">
-          <h2 className="m-0 text-xl font-semibold text-marine">Demander un accès</h2>
+          <h2 className="m-0 font-titre text-[26px] font-bold uppercase tracking-wide text-marine">Demander un accès</h2>
           <p className="m-0 text-[13px] leading-snug text-discret">Pour déposer les données de votre direction.</p>
         </div>
         {DEMO && (
-          <p className="m-0 rounded-lg border border-[#e8dc4a] bg-[#fdfbe0] px-3 py-2 text-[13px] leading-snug text-[#5c5200]">
+          <p className="m-0 rounded-lg border border-[#f5d36b] bg-[#fff7dc] px-3 py-2 text-[13px] leading-snug text-[#5c4300]">
             Démonstration : le formulaire s'affiche, mais la demande n'est pas envoyée.
           </p>
         )}

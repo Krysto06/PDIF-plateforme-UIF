@@ -118,11 +118,11 @@ export default function Dashboard() {
                   <XAxis dataKey="annee" tickLine={false} axisLine={{ stroke: theme.couleurs.bordureChamp }} tick={{ fontSize: 12, fill: theme.couleurs.texteDiscret }} />
                   <YAxis tickLine={false} axisLine={false} width={48} tick={{ fontSize: 12, fill: theme.couleurs.texteDiscret }}
                     tickFormatter={(v) => nombre(v)} />
-                  <Tooltip cursor={{ fill: "#eef0f8" }} formatter={(v) => [nombre(Number(v), serie?.unite), "Valeur"]}
+                  <Tooltip cursor={{ fill: "#f1f6fa" }} formatter={(v) => [nombre(Number(v), serie?.unite), "Valeur"]}
                     labelFormatter={(a) => `Année ${a}`} />
                   <Bar dataKey="valeur" radius={[4, 4, 0, 0]} maxBarSize={44} isAnimationActive={false}
                     label={{ position: "top", fontSize: 11, fill: theme.couleurs.texteDiscret, formatter: (v: unknown) => nombre(Number(v)) }}>
-                    {points.map((p, i) => <Cell key={p.annee} fill={i === points.length - 1 ? theme.couleurs.marine : "#9fb4d3"} />)}
+                    {points.map((p, i) => <Cell key={p.annee} fill={i === points.length - 1 ? theme.couleurs.marine : "#8fc9e6"} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>

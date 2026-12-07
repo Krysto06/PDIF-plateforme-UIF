@@ -1,21 +1,28 @@
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 @import "tailwindcss";
 
-/* Couleurs de la PDIF utilisables en classes Tailwind : bg-marine, bg-jaune, border-bordure, etc.
-   Palette « C » choisie le 07/12/2026 : bleu marine profond + jaune citron.
-   Le jaune sert de fond ou de trait, jamais de couleur de texte sur fond clair (contraste insuffisant). */
+/* Couleurs de la PDIF utilisables en classes Tailwind : bg-marine, bg-ciel, bg-jaune, border-bordure, etc.
+   Palette « Revue » choisie le 07/12/2026 : couleurs de la Revue RDCCF de l'UIF (couverture, avril et novembre 2024).
+   Marine pour les fonds et les titres ; bleu ciel et jaune doré pour les traits et les accents.
+   Le bleu ciel et le jaune ne servent jamais de couleur de texte sur fond clair (contraste insuffisant). */
 @theme {
-  --color-marine: #061a66;
-  --color-marine-fonce: #04114a;
-  --color-marine-clair: #1b3290;
-  --color-jaune: #f2e600;
-  --color-fond: #eef0f8;
+  --color-marine: #042c48;
+  --color-marine-fonce: #021d31;
+  --color-marine-clair: #1d3853;
+  --color-ciel: #00a7e0;
+  --color-ciel-pale: #def0fa;
+  --color-jaune: #ffc60a;
+  --color-gris-revue: #939598;
+  --color-fond: #f1f6fa;
   --color-texte: #1b2433;
-  --color-discret: #55627a;
-  --color-bordure: #d5deea;
-  --color-champ: #b9c6d8;
-  --color-menu: #c9d3ee;
-  --color-menu-lien: #e6ebf8;
+  --color-discret: #52627a;
+  --color-bordure: #d6e2ec;
+  --color-champ: #b6c7d6;
+  --color-menu: #c4d6e4;
+  --color-menu-lien: #e3eef6;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-titre: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 
 body {

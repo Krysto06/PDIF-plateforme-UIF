@@ -54,13 +54,15 @@ export default function Sidebar({ ouvert, fermer }: { ouvert: boolean; fermer: (
             </button>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-[26px] font-bold tracking-wide">PDIF</span>
+            <span className="font-titre text-[34px] font-bold leading-none tracking-wider">PDIF</span>
             <span className="text-[13px] text-menu">Plateforme de Données de l'Inclusion Financière</span>
           </div>
+          {/* Traits bleu ciel et jaune de la Revue RDCCF */}
+          <div className="flex gap-1.5" aria-hidden="true"><span className="h-1.5 flex-[3] bg-ciel" /><span className="h-1.5 flex-[2] bg-jaune" /></div>
         </div>
 
         <nav aria-label="Navigation principale" className="flex flex-col gap-1">
-          <span className="px-3.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#a9b8e6]">
+          <span className="px-3.5 pb-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#8fb6d1]">
             {utilisateur.espace === "uif" ? "Espace UIF" : "Espace direction"}
           </span>
           {liens.map((l) => (

@@ -18,7 +18,7 @@ export default function Layout() {
           <span className="text-lg font-bold">PDIF</span>
         </header>
         {DEMO && (
-          <div role="note" className="border-b border-[#e8dc4a] bg-[#fdfbe0] px-4 py-2.5 text-[13px] text-[#5c5200] sm:px-6 lg:px-10">
+          <div role="note" className="border-b border-[#f5d36b] bg-[#fff7dc] px-4 py-2.5 text-[13px] text-[#5c4300] sm:px-6 lg:px-10">
             <strong>Prototype de démonstration non officiel</strong> — lecture seule, données publiques du FMI, de la
             Banque mondiale et des rapports statistiques de la BRH, figées. Les actions (mises à jour, validation, dépôt) demandent la version installée sur un serveur.
           </div>
@@ -37,7 +37,7 @@ export function EnTete({ titre, sousTitre, children }: { titre: string; sousTitr
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="flex flex-col gap-1">
-        <h1 className="m-0 text-[26px] font-semibold text-marine sm:text-[28px]">{titre}</h1>
+        <h1 className="m-0 font-titre text-[30px] font-bold uppercase leading-tight tracking-wide text-marine sm:text-[34px]">{titre}</h1>
         {sousTitre && <p className="m-0 text-[15px] text-discret">{sousTitre}</p>}
       </div>
       {children}

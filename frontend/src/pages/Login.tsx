@@ -4,22 +4,54 @@ import { DEMO } from "../api";
 import { useAuth } from "../auth";
 import { IconeCadenas, IconeMail } from "../components/Icones";
 
-// En-tête commun aux pages publiques (connexion, demande d'accès) : une seule colonne centrée
+// Double trait bleu ciel + jaune, repris de la couverture de la Revue RDCCF
+function Traits({ inverse = false }: { inverse?: boolean }) {
+  return (
+    <div className="flex w-full gap-2" aria-hidden="true">
+      <span className={`h-2 bg-ciel ${inverse ? "flex-[1]" : "flex-[3]"}`} />
+      <span className={`h-2 bg-jaune ${inverse ? "flex-[3]" : "flex-[2]"}`} />
+    </div>
+  );
+}
+
+// Page commune aux écrans publics (connexion, demande d'accès), sur une seule colonne,
+// dans l'esprit de la couverture de la Revue RDCCF : haut blanc avec le titre, traits bleu ciel et jaune,
+// bas bleu marine qui porte le formulaire.
 export function PagePublique({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col items-center bg-fond px-4 py-10 sm:py-14">
-      <main className="flex w-full max-w-[400px] flex-col items-center text-center">
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 flex-none items-center justify-center rounded-[10px] bg-jaune text-sm font-bold text-marine">BRH</div>
-          <span className="text-left text-sm leading-snug text-discret">Banque de la République d'Haïti</span>
+    <div className="flex min-h-screen flex-col bg-white">
+      <header className="overflow-hidden px-5 pb-10 pt-10 sm:pt-14">
+        <div className="relative mx-auto flex w-full max-w-[440px] flex-col">
+          {/* Loupe décorative bleu pâle, comme sur la couverture */}
+          <svg viewBox="0 0 200 200" aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-2 h-[250px] w-[250px] sm:-right-24 sm:top-0 sm:h-[300px] sm:w-[300px]">
+            <circle cx="82" cy="82" r="58" fill="none" stroke="var(--color-ciel-pale)" strokeWidth="16" />
+            <line x1="125" y1="125" x2="185" y2="185" stroke="var(--color-ciel-pale)" strokeWidth="22" strokeLinecap="round" />
+          </svg>
+          <div className="relative flex items-center gap-3">
+            <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-marine font-titre text-[17px] font-bold tracking-wide text-white">BRH</div>
+            <div className="flex flex-col text-[11px] font-semibold uppercase leading-snug tracking-[0.06em]">
+              <span className="text-[#6b6d70]">Banque de la République d'Haïti</span>
+              <span className="flex items-center gap-1.5 text-marine"><span className="h-2 w-2 bg-jaune" aria-hidden="true" />Unité d'Inclusion Financière</span>
+            </div>
+          </div>
+          <h1 className="relative m-0 mt-9 font-titre text-[68px] font-bold leading-[0.9] tracking-wide text-marine">PDIF</h1>
+          <p className="relative m-0 mt-2 max-w-[300px] font-titre text-[23px] font-bold uppercase leading-tight tracking-wide text-marine">
+            Plateforme de Données de l'Inclusion Financière
+          </p>
+          <p className="relative m-0 mt-3 max-w-[320px] text-sm leading-relaxed text-discret">
+            Les KPI de la SNIF et du PNEF, leurs sources et leur contrôle qualité.
+          </p>
         </div>
-        <h1 className="m-0 mt-7 text-[38px] font-bold leading-none tracking-wide text-marine">PDIF</h1>
-        <p className="m-0 mt-2 text-base font-semibold text-marine">Plateforme de Données de l'Inclusion Financière</p>
-        <div className="my-3.5 h-1 w-11 rounded-sm bg-jaune" aria-hidden="true" />
-        <p className="m-0 text-sm leading-relaxed text-discret">Les KPI de la SNIF et du PNEF, leurs sources et leur contrôle qualité.</p>
-        <div className="mt-7 w-full rounded-xl border border-bordure bg-white p-5 text-left sm:p-6">{children}</div>
-        <p className="m-0 mt-5 text-xs text-discret">Usage interne · Données agrégées uniquement</p>
+      </header>
+      <Traits />
+      <main className="flex flex-1 flex-col items-center bg-marine px-4 py-9 sm:py-12">
+        <div className="w-full max-w-[440px]">
+          <div className="w-full rounded-xl bg-white p-5 text-left shadow-[0_10px_30px_rgba(0,0,0,0.25)] sm:p-6">{children}</div>
+          <p className="m-0 mt-6 text-center text-xs text-menu">Usage interne · Données agrégées uniquement</p>
+        </div>
       </main>
+      <div className="bg-marine pb-5"><Traits inverse /></div>
     </div>
   );
 }
@@ -70,11 +102,11 @@ export default function Login() {
     <PagePublique>
       <form onSubmit={soumettre} className="flex flex-col gap-4" noValidate>
         <div className="flex flex-col gap-1">
-          <h2 className="m-0 text-xl font-semibold text-marine">Connexion</h2>
+          <h2 className="m-0 font-titre text-[26px] font-bold uppercase tracking-wide text-marine">Connexion</h2>
           <p className="m-0 text-[13px] leading-snug text-discret">Utilisez votre adresse email de la BRH.</p>
         </div>
         {DEMO && (
-          <p className="m-0 rounded-lg border border-[#e8dc4a] bg-[#fdfbe0] px-3 py-2 text-[13px] leading-snug text-[#5c5200]">
+          <p className="m-0 rounded-lg border border-[#f5d36b] bg-[#fff7dc] px-3 py-2 text-[13px] leading-snug text-[#5c4300]">
             Démonstration : cliquez sur « Se connecter » pour entrer comme visiteur, sans adresse ni mot de passe.
           </p>
         )}
